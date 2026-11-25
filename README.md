@@ -1,0 +1,57 @@
+# Saif Ullah Habib Awan — Portfolio
+
+Personal portfolio for a Senior SEO & GEO Specialist, built with **Next.js** and **React** and hosted free on **GitHub Pages**.
+
+## Edit the content
+
+All text lives in **`content.js`**: profile, results, case studies, experience, expertise and certifications. Change it there and the site updates.
+
+To replace the resume download, put your new PDF in the `public` folder with the same file name:
+`Saif-Ullah-Habib-Awan-Senior-SEO-GEO-Specialist-Resume.pdf`
+
+## Add your photo
+
+1. Add a square photo (at least 800 x 800 px) to the `public` folder, for example `photo.jpg`.
+2. In `content.js`, set `photo: "photo.jpg"`.
+
+Until then, the hero shows your initials.
+
+## Proof screenshots
+
+Dashboard screenshots live in `public/proof`, with client URLs, account names and product names blurred. Their titles and captions are in the `proof` list in `content.js`.
+
+## Project structure
+
+```
+app/
+  layout.js        Page shell, fonts, SEO title and Person schema
+  page.js          All page sections
+  globals.css      Design: colors, type and layout
+  icon.svg         Browser tab icon
+components/
+  SearchHero.js    The opening search animation and hero
+  Charts.js        Animated ring and bar charts
+  ProofGallery.js  Screenshot gallery with full-size view
+  ThemeToggle.js   Dark and light mode switch
+content.js         All the text on the site
+public/            Resume PDF and other files
+.github/workflows/deploy.yml   Publishes to GitHub Pages on every push
+```
+
+## Run it on your computer (optional)
+
+Needs Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
+## Publish
+
+Every push to the `main` branch rebuilds and publishes the site automatically through GitHub Actions. The site address is:
+
+- `https://YOUR-USERNAME.github.io/REPO-NAME/`, or
+- `https://YOUR-USERNAME.github.io/` if the repository is named `YOUR-USERNAME.github.io`
