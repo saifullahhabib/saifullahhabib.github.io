@@ -704,15 +704,7 @@ img {
   transform: none;
 }
 
-.step-role {
-  min-height: 2.5em; /* two lines, so the figures line up across cards */
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
 .step-figure {
-  margin-top: 8px;
   font-family: var(--display);
   font-size: 34px;
   font-weight: 800;
@@ -1265,25 +1257,21 @@ img {
 
   .trajectory-steps li {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 104px 1fr;
+    align-items: center;
     column-gap: 16px;
   }
 
-
-  .step-role {
-    grid-column: 1;
-    align-self: center;
-    min-height: 0;
-  }
-
   .step-figure {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
     margin: 0;
   }
 
   .step-text {
+    margin: 0;
+  }
+
+  /* Cards without a number: the text takes the full width. */
+  .step-text:only-child {
     grid-column: 1 / -1;
   }
 

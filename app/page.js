@@ -76,7 +76,7 @@ export default function Home() {
             <article className="tile impact-trajectory">
               <div className="impact-trajectory-head">
                 <h3>Career trajectory</h3>
-                <p>Every role, oldest to newest, with the result it is remembered for.</p>
+                <p>Oldest to newest, with a real result at every step.</p>
               </div>
               <CareerTrajectory steps={trajectory} />
             </article>
