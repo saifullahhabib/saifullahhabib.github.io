@@ -9,6 +9,14 @@ All text lives in **`content.js`**: profile, results, case studies, experience, 
 To replace the resume download, put your new PDF in the `public` folder with the same file name:
 `Saif-Ullah-Habib-Awan-Senior-SEO-GEO-Specialist-Resume.pdf`
 
+## Update the career section
+
+The "career built on search growth" section updates itself from `content.js`:
+
+- **Big numbers:** edit `career.stats`. Each has a `value`, an optional `suffix` (like `"+"`) and a `label`. Add or remove one and the row adjusts.
+- **Career trajectory chart:** drawn from `experience`. When you start a new job, add it to the top of that list with a `short` title and a `highlight` (`figure` is optional, for example `highlight: { figure: "+40%", text: "organic revenue in year one" }`). It appears as a new point on the chart.
+- **Tags:** edit `career.industries` and `career.surfaces`.
+
 ## Add your photo
 
 1. Add a square photo (at least 800 x 800 px) to the `public` folder, for example `photo.jpg`.

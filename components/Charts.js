@@ -28,49 +28,99 @@ function useInView() {
   return [ref, seen];
 }
 
-// Career ladder: each role as a bar on a shared year axis, newest on top,
-// so the bars climb from the first internship to the current role.
-// `roles` is [{ label, detail, start, end }] with start/end in months
-// (year * 12 + month index); `from`/`to` set the axis range.
-export function CareerLadder({ roles, from, to }) {
+// A number that counts up once it scrolls into view. The server renders the
+// final value, so the real number is there without JavaScript.
+export function CountUp({ value, suffix = "" }) {
   const [ref, seen] = useInView();
-  const span = to - from;
-  const firstYear = Math.ceil(from / 12);
-  const lastYear = Math.floor(to / 12);
-  const years = [];
-  for (let y = firstYear; y <= lastYear; y++) years.push(y);
+  const [shown, setShown] = useState(value);
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setShown(0);
+    setArmed(true);
+  }, []);
+
+  useEffect(() => {
+    if (!armed || !seen) return;
+    let frame;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min((now - start) / 1400, 1);
+      setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [armed, seen, value]);
+
   return (
-    <div ref={ref} className="ladder">
-      <ol className="ladder-rows">
-        {roles.map((r, i) => (
-          <li key={r.label + r.start} className={i === 0 ? "is-current" : undefined}>
-            <span className="ladder-label">
-              {r.label}
-              <span className="ladder-detail">{r.detail}</span>
-            </span>
-            <span className="ladder-track">
-              <span
-                className="ladder-bar"
-                style={{
-                  left: `${((r.start - from) / span) * 100}%`,
-                  width: seen ? `${((r.end - r.start) / span) * 100}%` : "0%",
-                  transitionDelay: `${(roles.length - 1 - i) * 90}ms`,
-                }}
-              />
-            </span>
+    <span ref={ref} className="countup">
+      {shown}
+      {suffix}
+    </span>
+  );
+}
+
+// Career trajectory: one point per role, rising from the first job to the
+// current one, with each role's standout result in a card beneath it.
+// `steps` is oldest first: [{ label, company, years, figure, text }].
+export function CareerTrajectory({ steps }) {
+  const [ref, seen] = useInView();
+  const n = steps.length;
+  const W = 1000;
+  const H = 200;
+  const top = 22;
+  const bottom = H - 22;
+  const pts = steps.map((_, i) => ({
+    x: ((i + 0.5) / n) * W,
+    y: n > 1 ? bottom - (i / (n - 1)) * (bottom - top) : top,
+  }));
+  let line = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < n; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const mid = (b.x - a.x) / 2;
+    line += ` C ${a.x + mid} ${a.y}, ${b.x - mid} ${b.y}, ${b.x} ${b.y}`;
+  }
+  const area = `${line} L ${pts[n - 1].x} ${H} L ${pts[0].x} ${H} Z`;
+
+  return (
+    <div ref={ref} className={`trajectory ${seen ? "is-seen" : ""}`} style={{ "--steps": n }}>
+      <svg className="trajectory-chart" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <defs>
+          <linearGradient id="traj-line" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--c1)" />
+            <stop offset="100%" stopColor="var(--c2)" />
+          </linearGradient>
+          <linearGradient id="traj-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--c2)" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="var(--c1)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {pts.map((p, i) => (
+          <line key={`d${i}`} className="trajectory-drop" x1={p.x} y1={p.y} x2={p.x} y2={H} />
+        ))}
+        <path className="trajectory-area" d={area} fill="url(#traj-area)" />
+        <path className="trajectory-line" d={line} pathLength="1" stroke="url(#traj-line)" />
+        {pts.map((p, i) => (
+          <g key={`p${i}`} className="trajectory-point" style={{ "--i": i }}>
+            {i === n - 1 && <circle className="trajectory-pulse" cx={p.x} cy={p.y} r="9" />}
+            <circle cx={p.x} cy={p.y} r="9" className="trajectory-dot" />
+          </g>
+        ))}
+      </svg>
+      <ol className="trajectory-steps">
+        {steps.map((s, i) => (
+          <li key={s.label + s.years} className={i === n - 1 ? "is-current" : undefined} style={{ "--i": i }}>
+            <span className="step-years">{s.years}</span>
+            <span className="step-role">{s.label}</span>
+            <span className="step-company">{s.company}</span>
+            {s.figure && <span className="step-figure gradient-text">{s.figure}</span>}
+            {s.text && <span className="step-text">{s.text}</span>}
           </li>
         ))}
       </ol>
-      <div className="ladder-axis" aria-hidden="true">
-        <span />
-        <span className="ladder-years">
-          {years.map((y) => (
-            <span key={y} style={{ left: `${((y * 12 - from) / span) * 100}%` }}>
-              {y}
-            </span>
-          ))}
-        </span>
-      </div>
     </div>
   );
 }

@@ -23,37 +23,28 @@ export const profile = {
     "I help brands rank in search and get recommended by AI. My work connects technical SEO, content and conversion optimization to the numbers a business cares about: leads, sales and revenue. I automate SEO workflows and reporting, and I have led SEO teams across e-commerce, SaaS, e-learning and local services.",
 };
 
-// The "Career impact" section: the whole career at a glance.
-// The career ladder chart is drawn from the `experience` list below.
+// The "Career impact" section.
+// - stats: the big animated numbers at the top. Edit or add one any time.
+// - The career trajectory chart is drawn from the `experience` list below:
+//   add a new job there (with a `highlight`) and it appears on the chart.
+// - industries / surfaces: the tag lists at the bottom.
 export const career = {
-  heading: "7+ years of growing search traffic",
+  heading: "A career built on search growth",
   intro:
-    "From SEO intern to senior strategist: the scale, range and results of my career so far. Project-level detail is in the proof and case studies below.",
-  scale: [
-    {
-      figure: "15+",
-      text: "e-commerce products led as SEO Team Lead, across Shopify, WordPress, Magento and PrestaShop.",
-    },
-    {
-      figure: "2",
-      text: "SEO teams led, directing developers, content writers and designers.",
-    },
+    "Seven years, seven roles, one direction: from SEO intern to senior strategist, with a real result at every step.",
+  stats: [
+    { value: 7, suffix: "+", label: "years in SEO and digital marketing" },
+    { value: 7, suffix: "", label: "roles, each a step up in scope" },
+    { value: 15, suffix: "+", label: "e-commerce products led as team lead" },
+    { value: 8, suffix: "", label: "industries across B2B, B2C and D2C" },
   ],
   industries: [
     "SaaS", "E-commerce", "E-learning", "Local services",
     "Marketplaces", "IT services", "Agencies", "Transportation",
   ],
-  businessModels: "B2B, B2C and D2C brands",
   surfaces: [
     "Google organic", "Local & Maps", "Merchant Center", "Google Ads",
     "App stores", "ChatGPT", "Gemini", "Perplexity", "AI Overviews",
-  ],
-  // One standout result from each stage of the career, oldest first.
-  milestones: [
-    { year: "2021", figure: "9.1K", text: "monthly organic visits for a local transportation brand", company: "Fresh Tracks" },
-    { year: "2022", figure: "#1", text: "for “applicant tracking system” in B2B SaaS", company: "RecruitBPM" },
-    { year: "2023", figure: "+15%", text: "US ranking keywords in 6 months for an e-learning platform", company: "Illumeo" },
-    { year: "2025–26", figure: "94%", text: "of 110K+ users from organic search, driving $25.9K revenue", company: "Zeunex" },
   ],
 };
 
@@ -135,6 +126,8 @@ export const experience = [
   {
     role: "Senior SEO & AI Visibility Strategist (SEO Developer)",
     short: "Senior SEO & AI Strategist",
+    // Shown on the career trajectory chart. `figure` is optional.
+    highlight: { figure: "94%", text: "of 110K+ users from organic search, $25.9K revenue" },
     company: "Zeunex",
     dates: "Aug 2025 – Present",
     note: "E-commerce SEO, GEO and AEO, Merchant Center, Google Ads search, team direction.",
@@ -142,6 +135,7 @@ export const experience = [
   {
     role: "SEO Team Lead",
     short: "SEO Team Lead",
+    highlight: { figure: "15+", text: "e-commerce products led across 4 platforms" },
     company: "Uforia Infotech",
     dates: "Oct 2023 – Jul 2025",
     note: "Led SEO for 15+ e-commerce marketplace products across Shopify, WordPress, Magento and PrestaShop.",
@@ -149,6 +143,7 @@ export const experience = [
   {
     role: "SEO Analyst",
     short: "SEO Analyst",
+    highlight: { figure: "+15%", text: "US ranking keywords in 6 months" },
     company: "Illumeo",
     dates: "Apr 2023 – Sep 2023",
     note: "E-learning SEO, topic clusters, HubSpot conversion tracking, CRO with Hotjar.",
@@ -156,6 +151,7 @@ export const experience = [
   {
     role: "Search Engine Optimisation Expert",
     short: "SEO Expert",
+    highlight: { text: "Local SEO, technical audits, schema and video SEO" },
     company: "NCRI BPO Services",
     dates: "Oct 2022 – Apr 2023",
     note: "Local SEO for NCRI Canada, technical audits with Micronox, schema and video SEO.",
@@ -163,6 +159,7 @@ export const experience = [
   {
     role: "Digital Marketing Executive",
     short: "Digital Marketing Exec.",
+    highlight: { figure: "#1", text: "for “applicant tracking system”" },
     company: "RecruitBPM",
     dates: "Feb 2021 – Sep 2022",
     note: "Full-funnel B2B SaaS SEO, landing page CRO, digital PR and analytics setup.",
@@ -170,6 +167,7 @@ export const experience = [
   {
     role: "Search Engine Optimisation Executive",
     short: "SEO Executive",
+    highlight: { figure: "9.1K", text: "monthly organic visits for a local brand" },
     company: "Hybrid IT Services",
     dates: "Sep 2019 – Jan 2021",
     note: "SEO for local and SaaS clients, including NEMT Cloud Dispatch and Fresh Tracks Transportation.",
@@ -177,6 +175,7 @@ export const experience = [
   {
     role: "SEO Intern",
     short: "SEO Intern",
+    highlight: { text: "On-page SEO and link building foundations" },
     company: "Direct2Success",
     dates: "Feb 2019 – Aug 2019",
     note: "On-page SEO and link building for e-commerce and local clients.",

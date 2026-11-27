@@ -1,43 +1,28 @@
 import SearchHero from "../components/SearchHero";
 import ThemeToggle from "../components/ThemeToggle";
 import ProofGallery from "../components/ProofGallery";
-import { CareerLadder } from "../components/Charts";
+import { CountUp, CareerTrajectory } from "../components/Charts";
 import { profile, career, caseStudies, experience, expertise, credentials, proof, tools } from "../content";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-// "Feb 2019" -> months since year 0. "Present" -> the month the site was built.
-function toMonth(text, isEnd) {
-  if (/present/i.test(text)) {
-    const now = new Date();
-    return now.getFullYear() * 12 + now.getMonth() + 1;
-  }
-  const [m, y] = text.trim().split(/\s+/);
-  return Number(y) * 12 + MONTHS.indexOf(m.slice(0, 3)) + (isEnd ? 1 : 0);
-}
-
-// "Oct 2023", "Jul 2025" -> "2023–25"; "Aug 2025", "Present" -> "2025–now".
-function yearSpan(start, end) {
+// "Oct 2023 – Jul 2025" -> "2023–25"; "Aug 2025 – Present" -> "2025–now".
+function yearSpan(dates) {
+  const [start, end] = dates.split(/\s*[–-]\s*/);
   const a = start.trim().slice(-4);
   if (/present/i.test(end)) return `${a}–now`;
   const b = end.trim().slice(-4);
   return a === b ? a : `${a}–${b.slice(2)}`;
 }
 
-// The experience list, turned into bars for the career ladder chart.
-const ladderRoles = experience.map((e) => {
-  const [start, end] = e.dates.split(/\s*[–-]\s*/);
-  return {
-    label: e.short || e.role,
-    detail: `${e.company} · ${yearSpan(start, end)}`,
-    start: toMonth(start, false),
-    end: toMonth(end, true),
-  };
-});
-const ladderFrom = Math.min(...ladderRoles.map((r) => r.start));
-const ladderTo = Math.max(...ladderRoles.map((r) => r.end));
+// The experience list (newest first) as trajectory steps (oldest first).
+const trajectory = [...experience].reverse().map((e) => ({
+  label: e.short || e.role,
+  company: e.company,
+  years: yearSpan(e.dates),
+  figure: e.highlight?.figure,
+  text: e.highlight?.text,
+}));
 
 export default function Home() {
   return (
@@ -87,56 +72,43 @@ export default function Home() {
             <p>{career.intro}</p>
           </div>
 
-          <div className="bento">
-            <article className="tile tile-journey">
-              <div className="tile-journey-top">
-                <p className="tile-figure gradient-text">{profile.yearsExperience}</p>
-                <p className="tile-text">
-                  years in SEO and digital marketing, across {experience.length} roles at {experience.length} companies.
-                </p>
+          <div className="impact">
+            <ul className="tile impact-stats">
+              {career.stats.map((x) => (
+                <li key={x.label}>
+                  <span className="impact-stat gradient-text">
+                    <CountUp value={x.value} suffix={x.suffix} />
+                  </span>
+                  <span className="impact-label">{x.label}</span>
+                </li>
+              ))}
+            </ul>
+
+            <article className="tile impact-trajectory">
+              <div className="impact-trajectory-head">
+                <h3>Career trajectory</h3>
+                <p>Every role, oldest to newest, with the result it is remembered for.</p>
               </div>
-              <CareerLadder roles={ladderRoles} from={ladderFrom} to={ladderTo} />
+              <CareerTrajectory steps={trajectory} />
             </article>
 
-            {career.scale.map((x, i) => (
-              <article key={x.figure + x.text} className={`tile tile-scale tile-scale-${i + 1}`}>
-                <p className="tile-figure">{x.figure}</p>
-                <p className="tile-text">{x.text}</p>
-              </article>
-            ))}
-
-            <article className="tile tile-industries">
-              <p className="tile-figure">{career.industries.length}</p>
-              <p className="tile-text">industries, for {career.businessModels}.</p>
-              <ul className="tags">
-                {career.industries.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="tile tile-surfaces">
-              <p className="tile-figure">{career.surfaces.length}</p>
-              <p className="tile-text">search surfaces, from classic Google results to AI answers.</p>
-              <ul className="tags">
-                {career.surfaces.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="tile tile-milestones">
-              <h3 className="tile-heading">A standout result at every stage</h3>
-              <ol className="milestones">
-                {career.milestones.map((m) => (
-                  <li key={m.year + m.company}>
-                    <span className="milestone-year">{m.year}</span>
-                    <span className="milestone-figure gradient-text">{m.figure}</span>
-                    <span className="milestone-text">{m.text}</span>
-                    <span className="milestone-company">{m.company}</span>
-                  </li>
-                ))}
-              </ol>
+            <article className="tile impact-range">
+              <div>
+                <h3>Industries</h3>
+                <ul className="tags">
+                  {career.industries.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Search surfaces</h3>
+                <ul className="tags">
+                  {career.surfaces.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
             </article>
           </div>
         </section>
