@@ -411,13 +411,6 @@ img {
   color: var(--muted);
 }
 
-.cite {
-  white-space: nowrap;
-  color: var(--c1);
-  font-weight: 600;
-  font-size: 0.72em;
-}
-
 /* ---------- Tools marquee ---------- */
 .tools {
   padding: 8px 0 24px;

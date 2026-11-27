@@ -89,8 +89,6 @@ export default function SearchHero() {
           </p>
           <p className="ai-card-text">
             {profile.aiAnswer}
-            {" "}
-            <sup className="cite">[1]</sup>
           </p>
         </div>
       </aside>
