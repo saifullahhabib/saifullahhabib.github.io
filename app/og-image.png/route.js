@@ -14,11 +14,15 @@ const size = { width: 1200, height: 630 };
 const font = (pkg, file) => readFile(join(process.cwd(), "node_modules/@fontsource", pkg, "files", file));
 
 export async function GET() {
-  const [display, body] = await Promise.all([
-    font("bricolage-grotesque", "bricolage-grotesque-latin-800-normal.woff"),
-    font("geist-sans", "geist-sans-latin-400-normal.woff"),
+  const [sans, sansBold, mono] = await Promise.all([
+    font("ibm-plex-sans", "ibm-plex-sans-latin-400-normal.woff"),
+    font("ibm-plex-sans", "ibm-plex-sans-latin-600-normal.woff"),
+    font("ibm-plex-mono", "ibm-plex-mono-latin-500-normal.woff"),
   ]);
-  const stats = career.stats.slice(0, 3);
+  const stats = career.stats;
+  const ink = "#111111";
+  const muted = "#6b6b6b";
+  const rule = "#e2e2e2";
 
   return new ImageResponse(
     (
@@ -29,59 +33,37 @@ export async function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "#070b14",
-          backgroundImage:
-            "radial-gradient(700px 420px at 100% 0%, rgba(139,92,246,0.35), transparent 70%), radial-gradient(640px 400px at 0% 100%, rgba(34,211,238,0.22), transparent 70%)",
-          color: "#e8eef8",
-          fontFamily: "Geist",
+          padding: "72px 80px 64px",
+          background: "#ffffff",
+          color: ink,
+          fontFamily: "Plex",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            alignSelf: "flex-start",
-            padding: "14px 26px",
-            borderRadius: 999,
-            border: "1px solid rgba(148,163,184,0.3)",
-            background: "rgba(14,21,38,0.85)",
-            fontSize: 26,
-            color: "#93a1b7",
-          }}
-        >
-          <svg width="28" height="28" viewBox="0 0 24 24">
-            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#22d3ee" strokeWidth="2.4" />
-            <path d="M15.5 15.5 21 21" stroke="#22d3ee" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
-          {profile.searchQuery}
-        </div>
-
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Bricolage", fontSize: 84, letterSpacing: "-0.03em", lineHeight: 1 }}>
+          <div style={{ fontSize: 76, fontWeight: 600, letterSpacing: "-0.025em", lineHeight: 1 }}>
             {profile.name}
           </div>
-          <div
-            style={{
-              marginTop: 18,
-              fontSize: 38,
-              backgroundImage: "linear-gradient(100deg, #22d3ee, #8b5cf6)",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            {profile.title}
+          <div style={{ marginTop: 22, fontSize: 34, color: "#444444" }}>
+            {`${profile.title}. ${profile.location}.`}
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 56 }}>
-          {stats.map((s) => (
-            <div key={s.label} style={{ display: "flex", flexDirection: "column", maxWidth: 300 }}>
-              <div style={{ fontFamily: "Bricolage", fontSize: 64, lineHeight: 1, color: "#e8eef8" }}>
+        <div style={{ display: "flex", borderTop: `2px solid ${ink}`, paddingTop: 28 }}>
+          {stats.map((s, i) => (
+            <div
+              key={s.label}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                flex: 1,
+                paddingLeft: i === 0 ? 0 : 28,
+                borderLeft: i === 0 ? "none" : `1px solid ${rule}`,
+              }}
+            >
+              <div style={{ fontFamily: "PlexMono", fontSize: 60, lineHeight: 1, color: i === 0 ? "#0b6e4f" : ink }}>
                 {`${s.value}${s.suffix}`}
               </div>
-              <div style={{ marginTop: 8, fontSize: 24, color: "#93a1b7" }}>{s.label}</div>
+              <div style={{ marginTop: 12, fontSize: 21, color: muted, paddingRight: 16 }}>{s.label}</div>
             </div>
           ))}
         </div>
@@ -90,8 +72,9 @@ export async function GET() {
     {
       ...size,
       fonts: [
-        { name: "Bricolage", data: display, weight: 800, style: "normal" },
-        { name: "Geist", data: body, weight: 400, style: "normal" },
+        { name: "Plex", data: sans, weight: 400, style: "normal" },
+        { name: "Plex", data: sansBold, weight: 600, style: "normal" },
+        { name: "PlexMono", data: mono, weight: 500, style: "normal" },
       ],
     }
   );

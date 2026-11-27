@@ -1,8 +1,9 @@
-import "@fontsource/geist-sans/400.css";
-import "@fontsource/geist-sans/500.css";
-import "@fontsource/geist-sans/600.css";
-import "@fontsource/bricolage-grotesque/600.css";
-import "@fontsource/bricolage-grotesque/800.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/400-italic.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import { profile } from "../content";
 
@@ -42,10 +43,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
-  ],
+  themeColor: "#ffffff",
 };
 
 const personSchema = {
@@ -70,7 +68,8 @@ const personSchema = {
   ],
 };
 
-// Sets the saved theme before the page paints, so there is no flash.
+// Light is the default. Applies a saved dark/light choice before the page
+// paints, so there is no flash.
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}`;
 
 export default function RootLayout({ children }) {

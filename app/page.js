@@ -1,9 +1,8 @@
-import SearchHero from "../components/SearchHero";
 import ThemeToggle from "../components/ThemeToggle";
 import ProofGallery from "../components/ProofGallery";
-import { CountUp, CareerTrajectory } from "../components/Charts";
+import { CareerTrajectory } from "../components/Charts";
 import ToolsPopover from "../components/ToolsPopover";
-import { profile, career, caseStudies, experience, expertise, credentials, proof, tools } from "../content";
+import { profile, career, caseStudies, experience, expertise, credentials, proof } from "../content";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -18,245 +17,252 @@ const trajectory = [...experience]
     text: e.highlight.text,
   }));
 
+// A page section: a small label on the left, the content on the right.
+function Section({ id, label, title, intro, children }) {
+  return (
+    <section id={id} className="section">
+      <div className="section-label">
+        <p>{label}</p>
+      </div>
+      <div className="section-body">
+        {title && <h2>{title}</h2>}
+        {intro && <p className="section-intro">{intro}</p>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
+  const current = experience[0];
+
   return (
     <>
-      <div className="backdrop" aria-hidden="true" />
       <header className="topbar">
         <div className="wrap topbar-inner">
           <a className="brand" href="#top">
-            <span className="brand-mark" aria-hidden="true">
-              {profile.initials}
-            </span>
-            <span className="brand-name">{profile.name}</span>
+            {profile.name}
           </a>
           <nav className="nav" aria-label="Sections">
             <a href="#impact">Impact</a>
             <a href="#proof">Proof</a>
-            <a href="#case-studies">Case studies</a>
+            <a href="#case-studies">Work</a>
             <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
           </nav>
-          <div className="topbar-actions">
-            <ThemeToggle />
-            <a className="button button-small" href="#contact">
-              Contact
-            </a>
-          </div>
+          <ThemeToggle />
         </div>
       </header>
 
       <main id="top" className="wrap">
-        <SearchHero />
+        <section className="hero" aria-labelledby="hero-name">
+          <div className="hero-main">
+            <h1 id="hero-name">{profile.name}</h1>
+            <p className="hero-role">
+              {profile.title}. {profile.subtitle}.
+            </p>
+            <p className="hero-summary">{profile.summary}</p>
+            <p className="hero-links">
+              <a className="button" href={`mailto:${profile.email}`}>
+                Email me
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+              <a href={`${base}/${profile.resumeFile}`} download>
+                Resume (PDF)
+              </a>
+            </p>
+          </div>
 
-        <section className="tools" aria-label="Tools I use">
-          <div className="marquee">
-            <ul className="marquee-track">
-              {[...tools, ...tools].map((t, i) => (
-                <li key={t + i} aria-hidden={i >= tools.length ? "true" : undefined}>
-                  {t}
+          <dl className="facts">
+            {profile.photo && (
+              <div className="facts-photo">
+                <img src={`${base}/${profile.photo}`} alt={`Portrait of ${profile.name}`} />
+              </div>
+            )}
+            <div>
+              <dt>Now</dt>
+              <dd>
+                {current.role.replace(/\s*\(.*\)$/, "")}, {current.company}
+              </dd>
+            </div>
+            <div>
+              <dt>Experience</dt>
+              <dd>{profile.yearsExperience} years</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>{profile.location}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Open to senior SEO and GEO roles</dd>
+            </div>
+          </dl>
+        </section>
+
+        <Section id="impact" label="Impact" title={career.heading} intro={career.intro}>
+          <ul className="stats">
+            {career.stats.map((x) => {
+              const figure = (
+                <>
+                  <span className="stat-value">
+                    {x.value}
+                    {x.suffix}
+                  </span>
+                  <span className="stat-label">{x.label}</span>
+                </>
+              );
+              return (
+                <li key={x.label} className={x.groups ? "has-popover" : undefined}>
+                  {x.groups ? (
+                    <ToolsPopover groups={x.groups} label={x.label}>
+                      {figure}
+                    </ToolsPopover>
+                  ) : (
+                    figure
+                  )}
                 </li>
-              ))}
-            </ul>
+              );
+            })}
+          </ul>
+
+          <div className="trajectory-block">
+            <h3>Career trajectory</h3>
+            <p className="muted">Oldest to newest: the standout result from each stage.</p>
+            <CareerTrajectory steps={trajectory} />
           </div>
-        </section>
 
-        <section id="impact" className="section">
-          <div className="section-head">
-            <h2>{career.heading}</h2>
-            <p>{career.intro}</p>
-          </div>
+          <dl className="range">
+            <div>
+              <dt>Industries</dt>
+              <dd>{career.industries.join(", ")}</dd>
+            </div>
+            <div>
+              <dt>Search surfaces</dt>
+              <dd>{career.surfaces.join(", ")}</dd>
+            </div>
+          </dl>
+        </Section>
 
-          <div className="impact">
-            <ul className="tile impact-stats">
-              {career.stats.map((x) => {
-                const figure = (
-                  <>
-                    <span className="impact-stat gradient-text">
-                      <CountUp value={x.value} suffix={x.suffix} />
-                    </span>
-                    <span className="impact-label">{x.label}</span>
-                  </>
-                );
-                return (
-                  <li key={x.label} className={x.groups ? "has-popover" : undefined}>
-                    {x.groups ? (
-                      <ToolsPopover groups={x.groups} label={x.label}>
-                        {figure}
-                      </ToolsPopover>
-                    ) : (
-                      figure
-                    )}
-                    {x.chips && (
-                      <ul className="tags tags-small">
-                        {x.chips.map((c) => (
-                          <li key={c}>{c}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-
-            <article className="tile impact-trajectory">
-              <div className="impact-trajectory-head">
-                <h3>Career trajectory</h3>
-                <p>Oldest to newest: the standout result from each stage.</p>
-              </div>
-              <CareerTrajectory steps={trajectory} />
-            </article>
-
-            <article className="tile impact-range">
-              <div>
-                <h3>Industries</h3>
-                <ul className="tags">
-                  {career.industries.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Search surfaces</h3>
-                <ul className="tags">
-                  {career.surfaces.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section id="proof" className="section">
-          <div className="section-head">
-            <h2>Proof from real dashboards</h2>
-            <p>Screenshots from GA4, Google Merchant Center and SEO tools. Client URLs, account names and product names are blurred. Select one to see it full size.</p>
-          </div>
+        <Section
+          id="proof"
+          label="Proof"
+          title="Screenshots from real dashboards"
+          intro="GA4, Google Merchant Center and Semrush. Client URLs, account names and product names are blurred. Select one to see it full size."
+        >
           <ProofGallery items={proof} />
-        </section>
+        </Section>
 
-        <section id="case-studies" className="section">
-          <div className="section-head">
-            <h2>Case studies</h2>
-            <p>The problem, what I did, and what changed.</p>
-          </div>
+        <Section id="case-studies" label="Work" title="Case studies" intro="The problem, what I did, and what changed.">
           <div className="cases">
             {caseStudies.map((c) => (
-              <article key={c.client} className="tile case">
-                <div className="case-top">
-                  <div>
-                    <h3>{c.client}</h3>
-                    <p className="case-kind">{c.kind}</p>
-                  </div>
+              <article key={c.client} className="case">
+                <div className="case-head">
+                  <h3>{c.client}</h3>
+                  <p className="muted">{c.kind}</p>
                   {c.query && (
                     <p className="case-query">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
-                        <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                      </svg>
-                      {c.query}
+                      <span>&ldquo;{c.query}&rdquo;</span>
                       <strong>{c.rank}</strong>
                     </p>
                   )}
                 </div>
-                <p className="case-problem">{c.problem}</p>
-                <ul className="case-outcome">
-                  {c.outcome.map((o) => (
-                    <li key={o}>{o}</li>
-                  ))}
-                </ul>
-                <details className="case-details">
-                  <summary>What I did</summary>
-                  <ul>
-                    {c.work.map((w) => (
-                      <li key={w}>{w}</li>
+                <div className="case-body">
+                  <p>{c.problem}</p>
+                  <ul className="case-outcome">
+                    {c.outcome.map((o) => (
+                      <li key={o}>{o}</li>
                     ))}
                   </ul>
-                </details>
+                  <details className="case-details">
+                    <summary>What I did</summary>
+                    <ul>
+                      {c.work.map((w) => (
+                        <li key={w}>{w}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
               </article>
             ))}
           </div>
-        </section>
+        </Section>
 
-        <section id="experience" className="section">
-          <div className="section-head">
-            <h2>Experience</h2>
-            <p>{profile.yearsExperience} years in SEO and digital marketing, most recent first.</p>
-          </div>
-          <ol className="timeline">
-            {experience.map((e, i) => (
-              <li key={e.company + e.dates} className={`timeline-item ${i === 0 ? "is-current" : ""}`}>
-                <p className="timeline-dates">{e.dates}</p>
-                <div className="timeline-body">
-                  <h3>{e.role}</h3>
-                  <p className="timeline-company">{e.company}</p>
-                  <p className="timeline-note">{e.note}</p>
-                </div>
+        <Section
+          id="experience"
+          label="Experience"
+          title="Where I've worked"
+          intro={`${profile.yearsExperience} years in SEO and digital marketing, most recent first.`}
+        >
+          <ol className="rows">
+            {experience.map((e) => (
+              <li key={e.company + e.dates}>
+                <span className="rows-date">{e.dates}</span>
+                <span>
+                  <strong>{e.role}</strong>
+                  <span className="muted"> &middot; {e.company}</span>
+                  <span className="rows-note">{e.note}</span>
+                </span>
               </li>
             ))}
           </ol>
-        </section>
+        </Section>
 
-        <section id="expertise" className="section">
-          <div className="section-head">
-            <h2>What I work on</h2>
-          </div>
-          <div className="skills">
+        <Section id="expertise" label="Skills" title="What I work on">
+          <dl className="skills">
             {expertise.map((x) => (
-              <article key={x.area} className="tile skill">
-                <h3>{x.area}</h3>
-                <p>{x.items}</p>
-              </article>
+              <div key={x.area}>
+                <dt>{x.area}</dt>
+                <dd>{x.items}</dd>
+              </div>
             ))}
-          </div>
-        </section>
+          </dl>
+        </Section>
 
-        <section id="credentials" className="section">
-          <div className="section-head">
-            <h2>Certifications and education</h2>
-          </div>
-          <ul className="credentials">
+        <Section id="credentials" label="Education" title="Certifications and education">
+          <ol className="rows">
             {credentials.map((c) => (
               <li key={c.name}>
+                <span className="rows-date">{c.year}</span>
                 <span>
                   <strong>{c.name}</strong>
-                  <span className="muted">{c.issuer}</span>
+                  <span className="muted"> &middot; {c.issuer}</span>
                 </span>
-                <span className="credential-year">{c.year}</span>
               </li>
             ))}
-          </ul>
-        </section>
+          </ol>
+        </Section>
 
-        <section id="contact" className="section">
+        <Section id="contact" label="Contact">
           <div className="contact">
-            <h2>Let&rsquo;s grow your search traffic and AI visibility</h2>
-            <p>I&rsquo;m open to senior SEO, GEO and organic growth roles, remote or in Islamabad.</p>
-            <div className="hero-actions">
-              <a className="button" href={`mailto:${profile.email}`}>
-                Email me
+            <h2>Have a site that should be getting more search traffic?</h2>
+            <p>
+              I&rsquo;m open to senior SEO, GEO and organic growth roles, remote or in Islamabad. The fastest way to
+              reach me is email.
+            </p>
+            <p className="contact-email">
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+            <p className="hero-links">
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
               </a>
-              <a className="button button-ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                View LinkedIn
+              <a href={`${base}/${profile.resumeFile}`} download>
+                Resume (PDF)
               </a>
-              <a className="button button-ghost" href={`${base}/${profile.resumeFile}`} download>
-                Download resume
-              </a>
-            </div>
-            <p className="contact-line">
-              {profile.email}
-              <br />
-              {profile.location}
             </p>
           </div>
-        </section>
+        </Section>
       </main>
 
       <footer className="footer">
-        <div className="wrap">
+        <div className="wrap footer-inner">
           <p>
-            &copy; {new Date().getFullYear()} {profile.name}. Built with Next.js and React.
+            &copy; {new Date().getFullYear()} {profile.name}
           </p>
+          <p>{profile.location}</p>
         </div>
       </footer>
     </>
