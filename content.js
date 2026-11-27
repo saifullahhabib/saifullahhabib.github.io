@@ -129,7 +129,8 @@ export const experience = [
   {
     role: "Senior SEO & AI Visibility Strategist (SEO Developer)",
     short: "Senior SEO & AI Strategist",
-    // Shown on the career trajectory chart. `figure` is optional.
+    // Shown on the career trajectory chart: a `figure` (a real number) or,
+    // for roles without one, a short `headline` word, plus a line of `text`.
     highlight: { figure: "94%", text: "of 110K+ users from organic search, $25.9K revenue" },
     company: "Zeunex",
     dates: "Aug 2025 – Present",
@@ -154,7 +155,7 @@ export const experience = [
   {
     role: "Search Engine Optimisation Expert",
     short: "SEO Expert",
-    highlight: { text: "Local SEO, technical audits, schema and video SEO" },
+    highlight: { headline: "Technical", text: "Local SEO for a Canadian brand, plus site audits, schema and video SEO" },
     company: "NCRI BPO Services",
     dates: "Oct 2022 – Apr 2023",
     note: "Local SEO for NCRI Canada, technical audits with Micronox, schema and video SEO.",
@@ -178,7 +179,7 @@ export const experience = [
   {
     role: "SEO Intern",
     short: "SEO Intern",
-    highlight: { text: "On-page SEO and link building foundations" },
+    highlight: { headline: "Foundations", text: "On-page SEO and link building for e-commerce and local clients" },
     company: "Direct2Success",
     dates: "Feb 2019 – Aug 2019",
     note: "On-page SEO and link building for e-commerce and local clients.",

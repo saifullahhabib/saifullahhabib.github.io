@@ -10,6 +10,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const trajectory = [...experience].reverse().map((e) => ({
   label: e.short || e.role,
   figure: e.highlight?.figure,
+  headline: e.highlight?.headline,
   text: e.highlight?.text,
 }));
 
