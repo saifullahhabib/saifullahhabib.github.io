@@ -6,20 +6,9 @@ import { profile, career, caseStudies, experience, expertise, credentials, proof
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// "Oct 2023 – Jul 2025" -> "2023–25"; "Aug 2025 – Present" -> "2025–now".
-function yearSpan(dates) {
-  const [start, end] = dates.split(/\s*[–-]\s*/);
-  const a = start.trim().slice(-4);
-  if (/present/i.test(end)) return `${a}–now`;
-  const b = end.trim().slice(-4);
-  return a === b ? a : `${a}–${b.slice(2)}`;
-}
-
 // The experience list (newest first) as trajectory steps (oldest first).
 const trajectory = [...experience].reverse().map((e) => ({
   label: e.short || e.role,
-  company: e.company,
-  years: yearSpan(e.dates),
   figure: e.highlight?.figure,
   text: e.highlight?.text,
 }));

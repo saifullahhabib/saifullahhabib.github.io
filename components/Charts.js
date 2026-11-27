@@ -64,7 +64,7 @@ export function CountUp({ value, suffix = "" }) {
 
 // Career trajectory: one point per role, rising from the first job to the
 // current one, with each role's standout result in a card beneath it.
-// `steps` is oldest first: [{ label, company, years, figure, text }].
+// `steps` is oldest first: [{ label, figure, text }].
 export function CareerTrajectory({ steps }) {
   const [ref, seen] = useInView();
   const n = steps.length;
@@ -113,9 +113,7 @@ export function CareerTrajectory({ steps }) {
       <ol className="trajectory-steps">
         {steps.map((s, i) => (
           <li key={s.label + s.years} className={i === n - 1 ? "is-current" : undefined} style={{ "--i": i }}>
-            <span className="step-years">{s.years}</span>
             <span className="step-role">{s.label}</span>
-            <span className="step-company">{s.company}</span>
             {s.figure && <span className="step-figure gradient-text">{s.figure}</span>}
             {s.text && <span className="step-text">{s.text}</span>}
           </li>
