@@ -65,8 +65,6 @@ export const career = {
       value: 8,
       suffix: "",
       label: "CMS and JavaScript platforms optimized",
-      // Small chips shown under the label.
-      chips: ["Shopify", "Magento", "WordPress", "PrestaShop", "Drupal", "React", "Next.js", "Custom JS sites"],
     },
     {
       value: toolGroups.reduce((n, g) => n + g.items.length, 0),

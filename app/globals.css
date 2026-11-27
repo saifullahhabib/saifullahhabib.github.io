@@ -625,25 +625,6 @@ img {
   outline-offset: 6px;
 }
 
-.tools-pop-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--c1);
-}
-
-.tools-pop-hint svg {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.2s ease;
-}
-
-.tools-pop.is-open .tools-pop-hint svg {
-  transform: rotate(180deg);
-}
-
 .tools-pop-panel {
   position: absolute;
   z-index: 20;
