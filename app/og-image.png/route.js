@@ -30,10 +30,10 @@ export async function GET() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#0d0c0a",
+          background: "#f7f5f1",
           backgroundImage:
-            "radial-gradient(700px 420px at 100% 0%, rgba(239,106,46,0.32), transparent 70%), radial-gradient(640px 400px at 0% 100%, rgba(245,180,60,0.2), transparent 70%)",
-          color: "#f3efe8",
+            "radial-gradient(700px 420px at 100% 0%, rgba(210,80,27,0.16), transparent 70%), radial-gradient(640px 400px at 0% 100%, rgba(194,122,8,0.14), transparent 70%)",
+          color: "#1c1814",
           fontFamily: "Geist",
         }}
       >
@@ -45,15 +45,15 @@ export async function GET() {
             alignSelf: "flex-start",
             padding: "14px 26px",
             borderRadius: 999,
-            border: "1px solid rgba(214,196,170,0.3)",
-            background: "rgba(23,21,19,0.9)",
+            border: "1px solid #e6e0d6",
+            background: "#ffffff",
             fontSize: 26,
-            color: "#a89f92",
+            color: "#6b6257",
           }}
         >
           <svg width="28" height="28" viewBox="0 0 24 24">
-            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#f5b43c" strokeWidth="2.4" />
-            <path d="M15.5 15.5 21 21" stroke="#f5b43c" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#c27a08" strokeWidth="2.4" />
+            <path d="M15.5 15.5 21 21" stroke="#c27a08" strokeWidth="2.4" strokeLinecap="round" />
           </svg>
           {profile.searchQuery}
         </div>
@@ -66,7 +66,7 @@ export async function GET() {
             style={{
               marginTop: 18,
               fontSize: 38,
-              backgroundImage: "linear-gradient(100deg, #f5b43c, #ef6a2e)",
+              backgroundImage: "linear-gradient(100deg, #c27a08, #d2501b)",
               backgroundClip: "text",
               color: "transparent",
             }}
@@ -78,10 +78,10 @@ export async function GET() {
         <div style={{ display: "flex", gap: 56 }}>
           {stats.map((s) => (
             <div key={s.label} style={{ display: "flex", flexDirection: "column", maxWidth: 300 }}>
-              <div style={{ fontFamily: "Bricolage", fontSize: 64, lineHeight: 1, color: "#f3efe8" }}>
+              <div style={{ fontFamily: "Bricolage", fontSize: 64, lineHeight: 1, color: "#1c1814" }}>
                 {`${s.value}${s.suffix}`}
               </div>
-              <div style={{ marginTop: 8, fontSize: 24, color: "#a89f92" }}>{s.label}</div>
+              <div style={{ marginTop: 8, fontSize: 24, color: "#6b6257" }}>{s.label}</div>
             </div>
           ))}
         </div>

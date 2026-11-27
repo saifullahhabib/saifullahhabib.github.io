@@ -1,47 +1,26 @@
 /* ---------- Theme tokens ---------- */
 :root {
-  /* "Ember": warm near-black with an amber-to-orange accent. */
-  --bg: #0d0c0a;
-  --tile: #171513;
-  --tile-2: #1f1c18;
-  --line: rgba(214, 196, 170, 0.14);
-  --text: #f3efe8;
-  --muted: #a89f92;
-  --c1: #f5b43c; /* amber */
-  --c2: #ef6a2e; /* orange */
-  --c2-soft: #f4925f; /* orange, lighter for text on dark */
-  --c3: #6ccf8e; /* growth green */
-  --track: rgba(214, 196, 170, 0.16);
-  --glow-1: rgba(245, 180, 60, 0.13);
-  --glow-2: rgba(239, 106, 46, 0.16);
-  --overlay: rgba(13, 12, 10, 0.6);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -30px rgba(0, 0, 0, 0.8);
-  --button-text: #1c1208;
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
-  --body: "Geist Sans", system-ui, sans-serif;
-  --wrap: 1180px;
-  --radius-l: 28px;
-  --radius-m: 18px;
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
+  /* "Ember", light: warm white with an amber-to-orange accent. */
   --bg: #f7f5f1;
   --tile: #ffffff;
   --tile-2: #f2eee8;
   --line: #e6e0d6;
   --text: #1c1814;
   --muted: #6b6257;
-  --c1: #c27a08; /* amber, darkened for contrast on white */
-  --c2: #d2501b;
-  --c2-soft: #d2501b;
-  --c3: #1f8a4c;
+  --c1: #c27a08; /* amber, deep enough for contrast on white */
+  --c2: #d2501b; /* orange */
+  --c3: #1f8a4c; /* growth green */
   --track: #ebe5dc;
   --glow-1: rgba(194, 122, 8, 0.1);
   --glow-2: rgba(210, 80, 27, 0.1);
   --overlay: rgba(28, 24, 20, 0.55);
   --shadow: 0 1px 2px rgba(28, 24, 20, 0.04), 0 18px 40px -28px rgba(28, 24, 20, 0.25);
   --button-text: #ffffff;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Geist Sans", system-ui, sans-serif;
+  --wrap: 1180px;
+  --radius-l: 28px;
+  --radius-m: 18px;
   color-scheme: light;
 }
 
@@ -189,23 +168,6 @@ img {
   gap: 10px;
 }
 
-.icon-button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--tile);
-  color: var(--text);
-  cursor: pointer;
-}
-
-.icon-button svg {
-  width: 19px;
-  height: 19px;
-}
-
 /* ---------- Buttons ---------- */
 .button {
   display: inline-flex;
@@ -220,10 +182,6 @@ img {
   border: 0;
   box-shadow: 0 10px 30px -12px var(--c2);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-:root:not([data-theme="light"]) .button {
-  color: var(--button-text);
 }
 
 .button:hover {
@@ -241,10 +199,6 @@ img {
   color: var(--text);
   border: 1px solid var(--line);
   box-shadow: none;
-}
-
-:root:not([data-theme="light"]) .button-ghost {
-  color: var(--text);
 }
 
 .button-ghost:hover {
@@ -353,10 +307,6 @@ img {
 
 .hero-role-sub {
   color: var(--c2);
-}
-
-:root:not([data-theme="light"]) .hero-role-sub {
-  color: var(--c2-soft);
 }
 
 .hero-summary {

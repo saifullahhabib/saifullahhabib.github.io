@@ -42,10 +42,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0d0c0a" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f1" },
-  ],
+  themeColor: "#f7f5f1",
 };
 
 const personSchema = {
@@ -70,15 +67,10 @@ const personSchema = {
   ],
 };
 
-// Sets the saved theme before the page paints, so there is no flash.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en">
       <body>
         <script
           type="application/ld+json"

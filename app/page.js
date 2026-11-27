@@ -1,5 +1,4 @@
 import SearchHero from "../components/SearchHero";
-import ThemeToggle from "../components/ThemeToggle";
 import ProofGallery from "../components/ProofGallery";
 import { CountUp, CareerTrajectory } from "../components/Charts";
 import ToolsPopover from "../components/ToolsPopover";
@@ -37,7 +36,6 @@ export default function Home() {
             <a href="#experience">Experience</a>
           </nav>
           <div className="topbar-actions">
-            <ThemeToggle />
             <a className="button button-small" href="#contact">
               Contact
             </a>

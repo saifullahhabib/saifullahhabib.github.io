@@ -45,7 +45,6 @@ components/
   SearchHero.js    The opening search animation and hero
   Charts.js        Animated ring and bar charts
   ProofGallery.js  Screenshot gallery with full-size view
-  ThemeToggle.js   Dark and light mode switch
   ToolsPopover.js  The tools popover in the career stats
 content.js         All the text on the site
 public/            Resume PDF and other files
