@@ -674,7 +674,6 @@ img {
 }
 
 .trajectory-steps li {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -712,13 +711,6 @@ img {
   letter-spacing: -0.03em;
   line-height: 1;
   width: fit-content;
-}
-
-/* A word in place of a number, for roles without a headline figure. */
-.step-headline {
-  font-size: min(24px, 15cqi); /* shrinks to fit narrow cards */
-  letter-spacing: -0.02em;
-  line-height: 34px; /* same height as a number, so the text lines up */
 }
 
 .step-text {
@@ -1274,17 +1266,8 @@ img {
     margin: 0;
   }
 
-  .step-headline {
-    font-size: 17px;
-  }
-
   .step-text {
     margin: 0;
-  }
-
-  /* Cards without a number: the text takes the full width. */
-  .step-text:only-child {
-    grid-column: 1 / -1;
   }
 
   .proof-grid,

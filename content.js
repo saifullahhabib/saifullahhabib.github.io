@@ -29,7 +29,7 @@ export const profile = {
 // The "Career impact" section.
 // - stats: the big animated numbers at the top. Edit or add one any time.
 // - The career trajectory chart is drawn from the `experience` list below:
-//   add a new job there (with a `highlight`) and it appears on the chart.
+//   add a new job there with a `highlight` and it appears on the chart.
 // - industries / surfaces: the tag lists at the bottom.
 export const career = {
   heading: "A career built on search growth",
@@ -129,8 +129,8 @@ export const experience = [
   {
     role: "Senior SEO & AI Visibility Strategist (SEO Developer)",
     short: "Senior SEO & AI Strategist",
-    // Shown on the career trajectory chart: a `figure` (a real number) or,
-    // for roles without one, a short `headline` word, plus a line of `text`.
+    // Shown on the career trajectory chart: a real number (`figure`) and a
+    // line of `text`. Roles without a highlight are left off the chart.
     highlight: { figure: "94%", text: "of 110K+ users from organic search, $25.9K revenue" },
     company: "Zeunex",
     dates: "Aug 2025 – Present",
@@ -155,7 +155,6 @@ export const experience = [
   {
     role: "Search Engine Optimisation Expert",
     short: "SEO Expert",
-    highlight: { headline: "Technical", text: "Local SEO for a Canadian brand, plus site audits, schema and video SEO" },
     company: "NCRI BPO Services",
     dates: "Oct 2022 – Apr 2023",
     note: "Local SEO for NCRI Canada, technical audits with Micronox, schema and video SEO.",
@@ -179,7 +178,6 @@ export const experience = [
   {
     role: "SEO Intern",
     short: "SEO Intern",
-    highlight: { headline: "Foundations", text: "On-page SEO and link building for e-commerce and local clients" },
     company: "Direct2Success",
     dates: "Feb 2019 – Aug 2019",
     note: "On-page SEO and link building for e-commerce and local clients.",

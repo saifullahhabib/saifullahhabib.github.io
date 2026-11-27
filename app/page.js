@@ -7,12 +7,15 @@ import { profile, career, caseStudies, experience, expertise, credentials, proof
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 // The experience list (newest first) as trajectory steps (oldest first).
-const trajectory = [...experience].reverse().map((e) => ({
-  label: e.short || e.role,
-  figure: e.highlight?.figure,
-  headline: e.highlight?.headline,
-  text: e.highlight?.text,
-}));
+// Only roles with a highlight number appear on the chart.
+const trajectory = [...experience]
+  .reverse()
+  .filter((e) => e.highlight?.figure)
+  .map((e) => ({
+    label: e.short || e.role,
+    figure: e.highlight.figure,
+    text: e.highlight.text,
+  }));
 
 export default function Home() {
   return (
@@ -77,7 +80,7 @@ export default function Home() {
             <article className="tile impact-trajectory">
               <div className="impact-trajectory-head">
                 <h3>Career trajectory</h3>
-                <p>Oldest to newest, with a real result at every step.</p>
+                <p>Oldest to newest: the standout result from each stage.</p>
               </div>
               <CareerTrajectory steps={trajectory} />
             </article>
