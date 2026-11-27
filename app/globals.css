@@ -1,19 +1,22 @@
 /* ---------- Theme tokens ---------- */
 :root {
-  --bg: #070b14;
-  --tile: #0e1526;
-  --tile-2: #121b30;
-  --line: rgba(148, 163, 184, 0.16);
-  --text: #e8eef8;
-  --muted: #93a1b7;
-  --c1: #22d3ee; /* cyan */
-  --c2: #8b5cf6; /* violet */
-  --c3: #34d399; /* growth green */
-  --track: rgba(148, 163, 184, 0.18);
-  --glow-1: rgba(34, 211, 238, 0.18);
-  --glow-2: rgba(139, 92, 246, 0.2);
+  /* "Ember": warm near-black with an amber-to-orange accent. */
+  --bg: #0d0c0a;
+  --tile: #171513;
+  --tile-2: #1f1c18;
+  --line: rgba(214, 196, 170, 0.14);
+  --text: #f3efe8;
+  --muted: #a89f92;
+  --c1: #f5b43c; /* amber */
+  --c2: #ef6a2e; /* orange */
+  --c2-soft: #f4925f; /* orange, lighter for text on dark */
+  --c3: #6ccf8e; /* growth green */
+  --track: rgba(214, 196, 170, 0.16);
+  --glow-1: rgba(245, 180, 60, 0.13);
+  --glow-2: rgba(239, 106, 46, 0.16);
+  --overlay: rgba(13, 12, 10, 0.6);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -30px rgba(0, 0, 0, 0.8);
-  --button-text: #04121a;
+  --button-text: #1c1208;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Geist Sans", system-ui, sans-serif;
   --wrap: 1180px;
@@ -23,19 +26,21 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f5f7fb;
+  --bg: #f7f5f1;
   --tile: #ffffff;
-  --tile-2: #f0f3f9;
-  --line: #e1e7f0;
-  --text: #0f172a;
-  --muted: #56657c;
-  --c1: #0891b2;
-  --c2: #7c3aed;
-  --c3: #059669;
-  --track: #e6ebf3;
-  --glow-1: rgba(8, 145, 178, 0.12);
-  --glow-2: rgba(124, 58, 237, 0.12);
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -28px rgba(15, 23, 42, 0.25);
+  --tile-2: #f2eee8;
+  --line: #e6e0d6;
+  --text: #1c1814;
+  --muted: #6b6257;
+  --c1: #c27a08; /* amber, darkened for contrast on white */
+  --c2: #d2501b;
+  --c2-soft: #d2501b;
+  --c3: #1f8a4c;
+  --track: #ebe5dc;
+  --glow-1: rgba(194, 122, 8, 0.1);
+  --glow-2: rgba(210, 80, 27, 0.1);
+  --overlay: rgba(28, 24, 20, 0.55);
+  --shadow: 0 1px 2px rgba(28, 24, 20, 0.04), 0 18px 40px -28px rgba(28, 24, 20, 0.25);
   --button-text: #ffffff;
   color-scheme: light;
 }
@@ -156,7 +161,7 @@ img {
   height: 34px;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--c1), var(--c2));
-  color: #fff;
+  color: var(--button-text);
   font-family: var(--display);
   font-weight: 800;
   font-size: 14px;
@@ -218,7 +223,7 @@ img {
 }
 
 :root:not([data-theme="light"]) .button {
-  color: #fff;
+  color: var(--button-text);
 }
 
 .button:hover {
@@ -351,7 +356,7 @@ img {
 }
 
 :root:not([data-theme="light"]) .hero-role-sub {
-  color: #a78bfa;
+  color: var(--c2-soft);
 }
 
 .hero-summary {
@@ -412,7 +417,7 @@ img {
   gap: 8px;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(7, 11, 20, 0.6);
+  background: var(--overlay);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
@@ -930,7 +935,7 @@ img {
 }
 
 .lightbox::backdrop {
-  background: rgba(3, 6, 12, 0.78);
+  background: rgba(8, 7, 6, 0.8);
   backdrop-filter: blur(4px);
 }
 
@@ -964,7 +969,7 @@ img {
   padding: 8px 14px;
   border-radius: 999px;
   border: 0;
-  background: rgba(7, 11, 20, 0.75);
+  background: var(--overlay);
   color: #fff;
   font: inherit;
   font-size: 14px;
