@@ -1,21 +1,43 @@
 import SearchHero from "../components/SearchHero";
 import ThemeToggle from "../components/ThemeToggle";
 import ProofGallery from "../components/ProofGallery";
-import { Ring, BeforeAfter, ChannelBars } from "../components/Charts";
-import { profile, caseStudies, experience, expertise, credentials, proof, tools } from "../content";
+import { CareerLadder } from "../components/Charts";
+import { profile, career, caseStudies, experience, expertise, credentials, proof, tools } from "../content";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const channels = [
-  { name: "Organic search", share: 93.69 },
-  { name: "Referral", share: 5.57 },
-  { name: "Paid search", share: 0.67 },
-  { name: "AI assistants", share: 0.14 },
-];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-function Source({ children }) {
-  return <p className="tile-source">{children}</p>;
+// "Feb 2019" -> months since year 0. "Present" -> the month the site was built.
+function toMonth(text, isEnd) {
+  if (/present/i.test(text)) {
+    const now = new Date();
+    return now.getFullYear() * 12 + now.getMonth() + 1;
+  }
+  const [m, y] = text.trim().split(/\s+/);
+  return Number(y) * 12 + MONTHS.indexOf(m.slice(0, 3)) + (isEnd ? 1 : 0);
 }
+
+// "Oct 2023", "Jul 2025" -> "2023–25"; "Aug 2025", "Present" -> "2025–now".
+function yearSpan(start, end) {
+  const a = start.trim().slice(-4);
+  if (/present/i.test(end)) return `${a}–now`;
+  const b = end.trim().slice(-4);
+  return a === b ? a : `${a}–${b.slice(2)}`;
+}
+
+// The experience list, turned into bars for the career ladder chart.
+const ladderRoles = experience.map((e) => {
+  const [start, end] = e.dates.split(/\s*[–-]\s*/);
+  return {
+    label: e.short || e.role,
+    detail: `${e.company} · ${yearSpan(start, end)}`,
+    start: toMonth(start, false),
+    end: toMonth(end, true),
+  };
+});
+const ladderFrom = Math.min(...ladderRoles.map((r) => r.start));
+const ladderTo = Math.max(...ladderRoles.map((r) => r.end));
 
 export default function Home() {
   return (
@@ -30,7 +52,7 @@ export default function Home() {
             <span className="brand-name">{profile.name}</span>
           </a>
           <nav className="nav" aria-label="Sections">
-            <a href="#results">Results</a>
+            <a href="#impact">Impact</a>
             <a href="#proof">Proof</a>
             <a href="#case-studies">Case studies</a>
             <a href="#experience">Experience</a>
@@ -59,66 +81,62 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="results" className="section">
+        <section id="impact" className="section">
           <div className="section-head">
-            <h2>Results that show up in revenue</h2>
-            <p>Real numbers from client dashboards. Each tile names the project and the data source.</p>
+            <h2>{career.heading}</h2>
+            <p>{career.intro}</p>
           </div>
 
           <div className="bento">
-            <article className="tile tile-organic">
-              <div className="tile-organic-top">
-                <div>
-                  <p className="tile-figure gradient-text">94%</p>
-                  <p className="tile-text">of active users came from organic search, out of 110K+ users on a US e-commerce store.</p>
-                </div>
-                <Ring value={93.69} label="93.69% of active users from organic search" gradient="ring-organic" />
+            <article className="tile tile-journey">
+              <div className="tile-journey-top">
+                <p className="tile-figure gradient-text">{profile.yearsExperience}</p>
+                <p className="tile-text">
+                  years in SEO and digital marketing, across {experience.length} roles at {experience.length} companies.
+                </p>
               </div>
-              <ChannelBars rows={channels} />
-              <Source>GA4, Zeunex, Aug 2025 &ndash; Nov 2026</Source>
+              <CareerLadder roles={ladderRoles} from={ladderFrom} to={ladderTo} />
             </article>
 
-            <article className="tile tile-revenue">
-              <p className="tile-figure">$25.9K</p>
-              <p className="tile-text">revenue driven by organic search.</p>
-              <Source>GA4, Zeunex</Source>
-            </article>
+            {career.scale.map((x, i) => (
+              <article key={x.figure + x.text} className={`tile tile-scale tile-scale-${i + 1}`}>
+                <p className="tile-figure">{x.figure}</p>
+                <p className="tile-text">{x.text}</p>
+              </article>
+            ))}
 
-            <article className="tile tile-merchant">
-              <Ring value={99.4} label="355 of 357 products approved, 99.4%" size={132} stroke={13} gradient="ring-merchant" />
-              <p className="tile-figure">99.4%</p>
-              <p className="tile-text">Merchant Center approval, 355 of 357 products, with the Top Quality Store badge and 2.7K+ unpaid clicks in 28 days.</p>
-              <Source>Google Merchant Center, Zeunex</Source>
-            </article>
-
-            <article className="tile tile-ai">
-              <p className="tile-figure">1m 01s</p>
-              <p className="tile-text">per session from AI assistant visitors, the highest-engagement channel.</p>
-              <Source>GA4, Zeunex</Source>
-            </article>
-
-            <article className="tile tile-growth">
-              <p className="tile-figure gradient-text">+15%</p>
-              <p className="tile-text">US ranking keywords in 6 months for an e-learning platform.</p>
-              <BeforeAfter before={5.4} after={6.2} unit="K" beforeLabel="Apr 2023" afterLabel="Sep 2023" />
-              <Source>Illumeo</Source>
-            </article>
-
-            <article className="tile tile-rankings">
-              <p className="tile-figure">#1</p>
-              <ul className="rank-list">
-                <li>applicant tracking system</li>
-                <li>ats features</li>
-                <li>keystone to breckenridge</li>
-                <li>breckenridge to vail</li>
+            <article className="tile tile-industries">
+              <p className="tile-figure">{career.industries.length}</p>
+              <p className="tile-text">industries, for {career.businessModels}.</p>
+              <ul className="tags">
+                {career.industries.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
               </ul>
-              <Source>RecruitBPM, Fresh Tracks</Source>
             </article>
 
-            <article className="tile tile-local">
-              <p className="tile-figure">9.1K</p>
-              <p className="tile-text">monthly organic visits and a 25% US traffic share for a local transportation brand.</p>
-              <Source>Fresh Tracks Transportation</Source>
+            <article className="tile tile-surfaces">
+              <p className="tile-figure">{career.surfaces.length}</p>
+              <p className="tile-text">search surfaces, from classic Google results to AI answers.</p>
+              <ul className="tags">
+                {career.surfaces.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="tile tile-milestones">
+              <h3 className="tile-heading">A standout result at every stage</h3>
+              <ol className="milestones">
+                {career.milestones.map((m) => (
+                  <li key={m.year + m.company}>
+                    <span className="milestone-year">{m.year}</span>
+                    <span className="milestone-figure gradient-text">{m.figure}</span>
+                    <span className="milestone-text">{m.text}</span>
+                    <span className="milestone-company">{m.company}</span>
+                  </li>
+                ))}
+              </ol>
             </article>
           </div>
         </section>

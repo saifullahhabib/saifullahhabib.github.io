@@ -23,39 +23,39 @@ export const profile = {
     "I help brands rank in search and get recommended by AI. My work connects technical SEO, content and conversion optimization to the numbers a business cares about: leads, sales and revenue. I automate SEO workflows and reporting, and I have led SEO teams across e-commerce, SaaS, e-learning and local services.",
 };
 
-// Each result names the source it came from, so every number can be checked.
-export const results = [
-  {
-    figure: "94%",
-    text: "of active users on a US e-commerce store came from organic search, out of 110K+ users.",
-    source: "GA4, Zeunex",
-  },
-  {
-    figure: "$25.9K",
-    text: "in revenue driven by organic search on the same store.",
-    source: "GA4, Zeunex",
-  },
-  {
-    figure: "99.4%",
-    text: "Google Merchant Center approval rate, with the Top Quality Store badge and 2.7K+ unpaid clicks in 28 days.",
-    source: "Google Merchant Center, Zeunex",
-  },
-  {
-    figure: "+15%",
-    text: "US ranking keywords in 6 months for an e-learning platform, from 5.4K to 6.2K.",
-    source: "Illumeo",
-  },
-  {
-    figure: "#1",
-    text: "rankings for ATS terms such as “applicant tracking system” and “ats features”.",
-    source: "RecruitBPM",
-  },
-  {
-    figure: "9.1K",
-    text: "monthly organic visits and a 25% US traffic share for a local transportation brand.",
-    source: "Fresh Tracks Transportation",
-  },
-];
+// The "Career impact" section: the whole career at a glance.
+// The career ladder chart is drawn from the `experience` list below.
+export const career = {
+  heading: "7+ years of growing search traffic",
+  intro:
+    "From SEO intern to senior strategist: the scale, range and results of my career so far. Project-level detail is in the proof and case studies below.",
+  scale: [
+    {
+      figure: "15+",
+      text: "e-commerce products led as SEO Team Lead, across Shopify, WordPress, Magento and PrestaShop.",
+    },
+    {
+      figure: "2",
+      text: "SEO teams led, directing developers, content writers and designers.",
+    },
+  ],
+  industries: [
+    "SaaS", "E-commerce", "E-learning", "Local services",
+    "Marketplaces", "IT services", "Agencies", "Transportation",
+  ],
+  businessModels: "B2B, B2C and D2C brands",
+  surfaces: [
+    "Google organic", "Local & Maps", "Merchant Center", "Google Ads",
+    "App stores", "ChatGPT", "Gemini", "Perplexity", "AI Overviews",
+  ],
+  // One standout result from each stage of the career, oldest first.
+  milestones: [
+    { year: "2021", figure: "9.1K", text: "monthly organic visits for a local transportation brand", company: "Fresh Tracks" },
+    { year: "2022", figure: "#1", text: "for “applicant tracking system” in B2B SaaS", company: "RecruitBPM" },
+    { year: "2023", figure: "+15%", text: "US ranking keywords in 6 months for an e-learning platform", company: "Illumeo" },
+    { year: "2025–26", figure: "94%", text: "of 110K+ users from organic search, driving $25.9K revenue", company: "Zeunex" },
+  ],
+};
 
 // Detailed stories behind the biggest results.
 export const caseStudies = [
@@ -134,42 +134,49 @@ export const caseStudies = [
 export const experience = [
   {
     role: "Senior SEO & AI Visibility Strategist (SEO Developer)",
+    short: "Senior SEO & AI Strategist",
     company: "Zeunex",
     dates: "Aug 2025 – Present",
     note: "E-commerce SEO, GEO and AEO, Merchant Center, Google Ads search, team direction.",
   },
   {
     role: "SEO Team Lead",
+    short: "SEO Team Lead",
     company: "Uforia Infotech",
     dates: "Oct 2023 – Jul 2025",
     note: "Led SEO for 15+ e-commerce marketplace products across Shopify, WordPress, Magento and PrestaShop.",
   },
   {
     role: "SEO Analyst",
+    short: "SEO Analyst",
     company: "Illumeo",
     dates: "Apr 2023 – Sep 2023",
     note: "E-learning SEO, topic clusters, HubSpot conversion tracking, CRO with Hotjar.",
   },
   {
     role: "Search Engine Optimisation Expert",
+    short: "SEO Expert",
     company: "NCRI BPO Services",
     dates: "Oct 2022 – Apr 2023",
     note: "Local SEO for NCRI Canada, technical audits with Micronox, schema and video SEO.",
   },
   {
     role: "Digital Marketing Executive",
+    short: "Digital Marketing Exec.",
     company: "RecruitBPM",
     dates: "Feb 2021 – Sep 2022",
     note: "Full-funnel B2B SaaS SEO, landing page CRO, digital PR and analytics setup.",
   },
   {
     role: "Search Engine Optimisation Executive",
+    short: "SEO Executive",
     company: "Hybrid IT Services",
     dates: "Sep 2019 – Jan 2021",
     note: "SEO for local and SaaS clients, including NEMT Cloud Dispatch and Fresh Tracks Transportation.",
   },
   {
     role: "SEO Intern",
+    short: "SEO Intern",
     company: "Direct2Success",
     dates: "Feb 2019 – Aug 2019",
     note: "On-page SEO and link building for e-commerce and local clients.",

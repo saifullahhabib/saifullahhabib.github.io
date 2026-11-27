@@ -539,57 +539,54 @@ img {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-areas:
-    "organic organic revenue merchant"
-    "organic organic ai merchant"
-    "growth growth rankings local";
+    "journey journey journey scale1"
+    "journey journey journey scale2"
+    "industries industries surfaces surfaces"
+    "milestones milestones milestones milestones";
   gap: 16px;
 }
 
-.tile-organic {
-  grid-area: organic;
+.tile-journey {
+  grid-area: journey;
   display: flex;
   flex-direction: column;
   gap: 24px;
   background:
-    radial-gradient(420px 260px at 100% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(460px 260px at 100% 0%, var(--glow-1), transparent 70%),
     var(--tile);
 }
 
-.tile-revenue {
-  grid-area: revenue;
+.tile-scale-1 {
+  grid-area: scale1;
 }
 
-.tile-merchant {
-  grid-area: merchant;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.tile-scale-2 {
+  grid-area: scale2;
 }
 
-.tile-ai {
-  grid-area: ai;
+.tile-industries {
+  grid-area: industries;
 }
 
-.tile-growth {
-  grid-area: growth;
+.tile-surfaces {
+  grid-area: surfaces;
   background:
-    radial-gradient(380px 220px at 0% 100%, var(--glow-2), transparent 70%),
+    radial-gradient(380px 220px at 100% 100%, var(--glow-2), transparent 70%),
     var(--tile);
 }
 
-.tile-rankings {
-  grid-area: rankings;
+.tile-milestones {
+  grid-area: milestones;
 }
 
-.tile-local {
-  grid-area: local;
-}
-
-.tile-organic-top {
+.tile-journey-top {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 20px;
+}
+
+.tile-journey-top .tile-text {
+  margin: 0 0 8px;
 }
 
 .tile-figure {
@@ -600,7 +597,7 @@ img {
   line-height: 1;
 }
 
-.tile-organic .tile-figure {
+.tile-journey .tile-figure {
   font-size: clamp(64px, 8vw, 104px);
 }
 
@@ -610,56 +607,36 @@ img {
   max-width: 40ch;
 }
 
-.tile-source {
-  margin-top: auto;
-  padding-top: 14px;
-  font-size: 13px;
-  color: var(--muted);
-  opacity: 0.85;
+.tile-heading {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.tile-revenue,
-.tile-ai,
-.tile-rankings,
-.tile-local,
-.tile-growth {
-  display: flex;
-  flex-direction: column;
-}
-
-.rank-list {
-  margin: 12px 0 0;
-  padding: 0;
+/* Tag lists (industries, search surfaces) */
+.tags {
   list-style: none;
-  display: grid;
-  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.rank-list li {
+.tags li {
   padding: 6px 12px;
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--tile-2);
+  border: 1px solid var(--line);
   font-size: 14px;
 }
 
-/* Ring chart */
-.ring {
-  margin: 0;
-  flex: none;
+/* Career ladder chart */
+.ladder {
+  margin-top: auto;
 }
 
-.ring svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.ring-value {
-  transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Channel bars */
-.channels {
+.ladder-rows {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -667,72 +644,123 @@ img {
   gap: 10px;
 }
 
-.channels li {
+.ladder-rows li,
+.ladder-axis {
   display: grid;
-  grid-template-columns: 120px 1fr 62px;
+  grid-template-columns: 210px 1fr;
   align-items: center;
-  gap: 12px;
-  font-size: 14px;
+  gap: 16px;
 }
 
-.channel-name {
+.ladder-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.ladder-detail {
+  font-size: 12px;
+  font-weight: 400;
   color: var(--muted);
 }
 
-.channel-track,
-.ba-track {
-  height: 10px;
+.ladder-track {
+  position: relative;
+  height: 12px;
   border-radius: 999px;
   background: var(--track);
-  overflow: hidden;
 }
 
-.channel-bar,
-.ba-bar {
-  display: block;
-  height: 100%;
+.ladder-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 6px;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--c1), var(--c2));
-  transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.75;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.channel-value,
-.ba-value {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
+.ladder-rows li.is-current .ladder-bar {
+  opacity: 1;
+  box-shadow: 0 0 16px var(--glow-2);
 }
 
-/* Before/after bars */
-.ba {
-  display: grid;
-  gap: 12px;
-  margin-top: 20px;
+.ladder-axis {
+  margin-top: 10px;
 }
 
-.ba-row {
-  display: grid;
-  grid-template-columns: 82px 1fr 52px;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.ba-label {
+.ladder-years {
+  position: relative;
+  height: 16px;
+  font-size: 12px;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.ba-track {
-  height: 14px;
+.ladder-years span {
+  position: absolute;
+  transform: translateX(-50%);
 }
 
-.ba-before {
-  background: var(--muted);
-  opacity: 0.55;
+/* Milestones strip */
+.milestones {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.ba-after {
-  background: linear-gradient(90deg, var(--c3), var(--c1));
+.milestones li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 22px;
+  border-top: 2px solid var(--track);
+}
+
+.milestones li::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.milestone-year {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.milestone-figure {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  width: fit-content;
+}
+
+.milestone-text {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.milestone-company {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* ---------- Proof gallery ---------- */
@@ -1190,11 +1218,16 @@ img {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "organic organic"
-      "revenue merchant"
-      "ai merchant"
-      "growth growth"
-      "rankings local";
+      "journey journey"
+      "scale1 scale2"
+      "industries industries"
+      "surfaces surfaces"
+      "milestones milestones";
+  }
+
+  .milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
   }
 
   .proof-grid,
@@ -1247,19 +1280,27 @@ img {
 
   .bento {
     grid-template-columns: 1fr;
-    grid-template-areas: "organic" "revenue" "merchant" "ai" "growth" "rankings" "local";
+    grid-template-areas: "journey" "scale1" "scale2" "industries" "surfaces" "milestones";
   }
 
-  .tile-organic-top {
+  .tile-journey-top {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
   }
 
-  .tile-organic .ring {
-    width: 128px !important;
+  .ladder-rows li,
+  .ladder-axis {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 
-  .channels li {
-    grid-template-columns: 100px 1fr 54px;
+  .ladder-axis > span:first-child {
+    display: none;
+  }
+
+  .milestones {
+    grid-template-columns: 1fr;
   }
 
   .proof-grid,
@@ -1298,9 +1339,7 @@ img {
   }
 
   .reveal,
-  .ring-value,
-  .channel-bar,
-  .ba-bar,
+  .ladder-bar,
   .button {
     transition: none;
   }
