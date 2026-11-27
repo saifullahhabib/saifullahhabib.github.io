@@ -28,7 +28,7 @@ export default function ProofGallery({ items }) {
           <button
             key={p}
             type="button"
-            className="filter-tab"
+            className={`chip ${filter === p ? "chip-active" : ""}`}
             aria-pressed={filter === p}
             onClick={() => setFilter(p)}
           >

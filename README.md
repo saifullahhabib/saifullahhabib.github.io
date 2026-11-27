@@ -2,10 +2,6 @@
 
 Personal portfolio for a Senior SEO & GEO Specialist, built with **Next.js** and **React** and hosted free on **GitHub Pages**.
 
-## Design
-
-The site is styled like an analyst's report: white paper, black ink, one green accent (`--accent` in `app/globals.css`) used only for results and interactive states, IBM Plex Sans for text and IBM Plex Mono for numbers. Sections are separated by thin rules rather than boxes, with no gradients, glows or rounded cards. Keep to these rules when adding things so the page stays consistent.
-
 ## Edit the content
 
 All text lives in **`content.js`**: profile, results, case studies, experience, expertise and certifications. Change it there and the site updates.
@@ -40,15 +36,16 @@ Dashboard screenshots live in `public/proof`, with client URLs, account names an
 app/
   layout.js        Page shell, fonts, SEO title and Person schema
   page.js          All page sections
-  globals.css      Design: colours, type and layout
+  globals.css      Design: colors, type and layout
   icon.svg         Browser tab icon
   og-image.png/    Builds the social preview image (LinkedIn, X, Slack)
   robots.js        Builds robots.txt
   sitemap.js       Builds sitemap.xml
 components/
-  Charts.js        The career trajectory chart
+  SearchHero.js    The opening search animation and hero
+  Charts.js        Animated ring and bar charts
   ProofGallery.js  Screenshot gallery with full-size view
-  ThemeToggle.js   Light (default) and dark mode switch
+  ThemeToggle.js   Dark and light mode switch
   ToolsPopover.js  The tools popover in the career stats
 content.js         All the text on the site
 public/            Resume PDF and other files

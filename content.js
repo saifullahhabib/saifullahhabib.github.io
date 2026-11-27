@@ -329,3 +329,10 @@ export const proof = [
     project: "Fresh Tracks",
   },
 ];
+
+// Tools shown in the scrolling strip.
+export const tools = [
+  "Google Search Console", "GA4", "Google Tag Manager", "Looker Studio", "Google Merchant Center",
+  "Google Ads", "HubSpot", "Hotjar", "Microsoft Clarity", "Ahrefs", "Semrush", "Screaming Frog",
+  "n8n", "Python", "BigQuery", "Shopify", "Magento", "WordPress", "Next.js",
+];

@@ -28,17 +28,51 @@ function useInView() {
   return [ref, seen];
 }
 
+// A number that counts up once it scrolls into view. The server renders the
+// final value, so the real number is there without JavaScript.
+export function CountUp({ value, suffix = "" }) {
+  const [ref, seen] = useInView();
+  const [shown, setShown] = useState(value);
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setShown(0);
+    setArmed(true);
+  }, []);
+
+  useEffect(() => {
+    if (!armed || !seen) return;
+    let frame;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min((now - start) / 1400, 1);
+      setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [armed, seen, value]);
+
+  return (
+    <span ref={ref} className="countup">
+      {shown}
+      {suffix}
+    </span>
+  );
+}
+
 // Career trajectory: one point per role, rising from the first job to the
-// current one, with each role's standout result in a column beneath it.
+// current one, with each role's standout result in a card beneath it.
 // `steps` is oldest first: [{ label, figure, text }]. The label is used as
-// a key only; the columns show just the result.
+// a key only; the cards show just the result.
 export function CareerTrajectory({ steps }) {
   const [ref, seen] = useInView();
   const n = steps.length;
   const W = 1000;
-  const H = 170;
-  const top = 16;
-  const bottom = H - 16;
+  const H = 200;
+  const top = 22;
+  const bottom = H - 22;
   const pts = steps.map((_, i) => ({
     x: ((i + 0.5) / n) * W,
     y: n > 1 ? bottom - (i / (n - 1)) * (bottom - top) : top,
@@ -50,28 +84,37 @@ export function CareerTrajectory({ steps }) {
     const mid = (b.x - a.x) / 2;
     line += ` C ${a.x + mid} ${a.y}, ${b.x - mid} ${b.y}, ${b.x} ${b.y}`;
   }
+  const area = `${line} L ${pts[n - 1].x} ${H} L ${pts[0].x} ${H} Z`;
 
   return (
     <div ref={ref} className={`trajectory ${seen ? "is-seen" : ""}`} style={{ "--steps": n }}>
       <svg className="trajectory-chart" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <defs>
+          <linearGradient id="traj-line" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--c1)" />
+            <stop offset="100%" stopColor="var(--c2)" />
+          </linearGradient>
+          <linearGradient id="traj-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--c2)" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="var(--c1)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
         {pts.map((p, i) => (
           <line key={`d${i}`} className="trajectory-drop" x1={p.x} y1={p.y} x2={p.x} y2={H} />
         ))}
-        <path className="trajectory-line" d={line} pathLength="1" />
+        <path className="trajectory-area" d={area} fill="url(#traj-area)" />
+        <path className="trajectory-line" d={line} pathLength="1" stroke="url(#traj-line)" />
         {pts.map((p, i) => (
-          <circle
-            key={`p${i}`}
-            className={`trajectory-dot ${i === n - 1 ? "is-current" : ""}`}
-            cx={p.x}
-            cy={p.y}
-            r="5.5"
-          />
+          <g key={`p${i}`} className="trajectory-point" style={{ "--i": i }}>
+            {i === n - 1 && <circle className="trajectory-pulse" cx={p.x} cy={p.y} r="9" />}
+            <circle cx={p.x} cy={p.y} r="9" className="trajectory-dot" />
+          </g>
         ))}
       </svg>
       <ol className="trajectory-steps">
         {steps.map((s, i) => (
-          <li key={s.label + i} className={i === n - 1 ? "is-current" : undefined}>
-            {s.figure && <span className="step-figure">{s.figure}</span>}
+          <li key={s.label + s.years} className={i === n - 1 ? "is-current" : undefined} style={{ "--i": i }}>
+            {s.figure && <span className="step-figure gradient-text">{s.figure}</span>}
             {s.text && <span className="step-text">{s.text}</span>}
           </li>
         ))}
