@@ -6,13 +6,38 @@ import "@fontsource/bricolage-grotesque/800.css";
 import "./globals.css";
 import { profile } from "../content";
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const pageUrl = `${profile.siteUrl}${base}/`;
+const title = `${profile.name} | ${profile.title}`;
+const ogImage = `${pageUrl}og-image.png`;
+const [firstName, ...rest] = profile.name.split(" ");
+
 export const metadata = {
-  title: `${profile.name} | ${profile.title}`,
+  metadataBase: new URL(pageUrl),
+  title,
   description: profile.aiAnswer,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: profile.linkedin }],
+  creator: profile.name,
+  alternates: { canonical: pageUrl },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: `${profile.name} | ${profile.title}`,
-    description: profile.aiAnswer,
     type: "profile",
+    url: pageUrl,
+    siteName: profile.name,
+    title,
+    description: profile.aiAnswer,
+    locale: "en_US",
+    firstName,
+    lastName: rest.join(" "),
+    // Built by app/og-image.png/route.js.
+    images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: profile.aiAnswer,
+    images: [ogImage],
   },
 };
 
@@ -27,6 +52,9 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
+  url: pageUrl,
+  image: ogImage,
+  description: profile.aiAnswer,
   jobTitle: profile.title,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },

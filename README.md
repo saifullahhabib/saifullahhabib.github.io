@@ -36,6 +36,9 @@ app/
   page.js          All page sections
   globals.css      Design: colors, type and layout
   icon.svg         Browser tab icon
+  og-image.png/    Builds the social preview image (LinkedIn, X, Slack)
+  robots.js        Builds robots.txt
+  sitemap.js       Builds sitemap.xml
 components/
   SearchHero.js    The opening search animation and hero
   Charts.js        Animated ring and bar charts
@@ -56,6 +59,10 @@ npm run dev
 ```
 
 Open http://localhost:3000
+
+## SEO
+
+The page title, description, canonical URL, social preview (Open Graph and X cards), Person schema, `robots.txt` and `sitemap.xml` are all built from `content.js`. If you move to a custom domain, change `siteUrl` in `content.js`.
 
 ## Publish
 

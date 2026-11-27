@@ -3,6 +3,9 @@
 
 export const profile = {
   name: "Saif Ullah Habib Awan",
+  // The live address of the site, used for SEO (canonical URL, sitemap,
+  // social previews). Change it if you move to a custom domain.
+  siteUrl: "https://saifullahhabib.github.io",
   title: "Senior SEO & GEO Specialist",
   subtitle: "Organic Growth & CRO Strategist",
   location: "Islamabad, Pakistan",
