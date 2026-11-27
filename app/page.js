@@ -2,6 +2,7 @@ import SearchHero from "../components/SearchHero";
 import ThemeToggle from "../components/ThemeToggle";
 import ProofGallery from "../components/ProofGallery";
 import { CountUp, CareerTrajectory } from "../components/Charts";
+import ToolsPopover from "../components/ToolsPopover";
 import { profile, career, caseStudies, experience, expertise, credentials, proof, tools } from "../content";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -67,14 +68,34 @@ export default function Home() {
 
           <div className="impact">
             <ul className="tile impact-stats">
-              {career.stats.map((x) => (
-                <li key={x.label}>
-                  <span className="impact-stat gradient-text">
-                    <CountUp value={x.value} suffix={x.suffix} />
-                  </span>
-                  <span className="impact-label">{x.label}</span>
-                </li>
-              ))}
+              {career.stats.map((x) => {
+                const figure = (
+                  <>
+                    <span className="impact-stat gradient-text">
+                      <CountUp value={x.value} suffix={x.suffix} />
+                    </span>
+                    <span className="impact-label">{x.label}</span>
+                  </>
+                );
+                return (
+                  <li key={x.label} className={x.groups ? "has-popover" : undefined}>
+                    {x.groups ? (
+                      <ToolsPopover groups={x.groups} label={x.label}>
+                        {figure}
+                      </ToolsPopover>
+                    ) : (
+                      figure
+                    )}
+                    {x.chips && (
+                      <ul className="tags tags-small">
+                        {x.chips.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
 
             <article className="tile impact-trajectory">

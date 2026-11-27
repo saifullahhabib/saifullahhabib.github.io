@@ -28,17 +28,53 @@ export const profile = {
 
 // The "Career impact" section.
 // - stats: the big animated numbers at the top. Edit or add one any time.
+//   A stat can also have `chips` (shown under it) or `groups` (a popover).
 // - The career trajectory chart is drawn from the `experience` list below:
 //   add a new job there with a `highlight` and it appears on the chart.
 // - industries / surfaces: the tag lists at the bottom.
+// Tools shown in the "tools used hands-on" popover, in groups.
+// The big number on that stat is counted from this list automatically.
+const toolGroups = [
+  {
+    name: "SEO",
+    items: [
+      "Google Search Console", "Bing Webmaster Tools", "PageSpeed Insights",
+      "Ahrefs", "Semrush", "Screaming Frog", "Moz",
+    ],
+  },
+  {
+    name: "Analytics and CRO",
+    items: ["GA4", "Google Tag Manager", "Looker Studio", "Hotjar", "Microsoft Clarity", "HubSpot"],
+  },
+  {
+    name: "E-commerce, ads and automation",
+    items: [
+      "Google Merchant Center", "Microsoft Merchant Center", "Google Ads",
+      "n8n", "Python", "BigQuery",
+    ],
+  },
+];
+
 export const career = {
   heading: "A career built on search growth",
   intro:
     "Seven years, seven roles, one direction: from SEO intern to senior strategist, growing traffic, rankings and revenue along the way.",
   stats: [
     { value: 7, suffix: "+", label: "years in SEO and digital marketing" },
-    { value: 7, suffix: "", label: "roles, each a step up in scope" },
-    { value: 6, suffix: "", label: "AI search engines tracked for brand visibility" },
+    {
+      value: 8,
+      suffix: "",
+      label: "CMS and JavaScript platforms optimized",
+      // Small chips shown under the label.
+      chips: ["Shopify", "Magento", "WordPress", "PrestaShop", "Drupal", "React", "Next.js", "Custom JS sites"],
+    },
+    {
+      value: toolGroups.reduce((n, g) => n + g.items.length, 0),
+      suffix: "",
+      label: "SEO, analytics and automation tools used hands-on",
+      // Shown in a popover on hover, keyboard focus or tap.
+      groups: toolGroups,
+    },
     { value: 8, suffix: "", label: "industries across B2B, B2C and D2C" },
   ],
   industries: [

@@ -559,7 +559,7 @@ img {
     var(--tile);
 }
 
-.impact-stats li {
+.impact-stats > li {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -567,7 +567,7 @@ img {
   border-left: 1px solid var(--line);
 }
 
-.impact-stats li:first-child {
+.impact-stats > li:first-child {
   border-left: 0;
 }
 
@@ -584,6 +584,110 @@ img {
 .impact-label {
   color: var(--muted);
   max-width: 22ch;
+}
+
+.impact-stats > li > .tags-small {
+  margin-top: 6px;
+}
+
+/* Small chips (platforms under a stat, tools in the popover) */
+.tags.tags-small {
+  margin-top: 0;
+  gap: 6px;
+}
+
+.tags.tags-small li {
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+/* Stat with a tools popover */
+.impact-stats > li.has-popover {
+  position: relative;
+}
+
+.tools-pop-trigger {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.tools-pop-trigger:focus-visible {
+  outline: 2px solid var(--c1);
+  outline-offset: 6px;
+}
+
+.tools-pop-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c1);
+}
+
+.tools-pop-hint svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.tools-pop.is-open .tools-pop-hint svg {
+  transform: rotate(180deg);
+}
+
+.tools-pop-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 14px);
+  left: 50%;
+  width: min(440px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-m);
+  background: var(--tile);
+  border: 1px solid color-mix(in srgb, var(--c2) 45%, var(--line));
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  animation: pop-in 0.16s ease-out;
+}
+
+.tools-pop-panel[hidden] {
+  display: none;
+}
+
+/* Keeps the popover open while the mouse crosses the gap to it. */
+.tools-pop-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+.tools-pop-heading {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--c1);
 }
 
 /* Career trajectory */
@@ -1201,11 +1305,11 @@ img {
     row-gap: 18px;
   }
 
-  .impact-stats li:nth-child(odd) {
+  .impact-stats > li:nth-child(odd) {
     border-left: 0;
   }
 
-  .impact-stats li {
+  .impact-stats > li {
     padding-bottom: 18px;
   }
 
@@ -1323,8 +1427,33 @@ img {
     grid-template-columns: 1fr 1fr;
   }
 
-  .impact-stats li {
+  .impact-stats > li {
     padding: 4px 14px 16px;
+  }
+
+  .impact-stats,
+  .impact-stats > li.has-popover {
+    position: static;
+  }
+
+  .impact-stats {
+    position: relative;
+  }
+
+  .tools-pop-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    margin-top: 10px;
+    transform: none;
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
   }
 
   .impact-range {
@@ -1378,7 +1507,8 @@ img {
 
   .caret,
   .marquee-track,
-  .trajectory-pulse {
+  .trajectory-pulse,
+  .tools-pop-panel {
     animation: none;
   }
 

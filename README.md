@@ -14,6 +14,8 @@ To replace the resume download, put your new PDF in the `public` folder with the
 The "career built on search growth" section updates itself from `content.js`:
 
 - **Big numbers:** edit `career.stats`. Each has a `value`, an optional `suffix` (like `"+"`) and a `label`. Add or remove one and the row adjusts.
+  - A stat can show small `chips` under its label (like the platforms list).
+  - The tools stat opens a popover from `toolGroups` at the top of the career section. Its number is counted from that list, so adding a tool updates it automatically.
 - **Career trajectory chart:** drawn from `experience`. When you start a new job, add it to the top of that list with a `highlight`, for example `highlight: { figure: "+40%", text: "organic revenue in year one" }`. It appears as a new point on the chart. Jobs without a `highlight` still show in the Experience timeline but are left off the chart.
 - **Tags:** edit `career.industries` and `career.surfaces`.
 
@@ -44,6 +46,7 @@ components/
   Charts.js        Animated ring and bar charts
   ProofGallery.js  Screenshot gallery with full-size view
   ThemeToggle.js   Dark and light mode switch
+  ToolsPopover.js  The tools popover in the career stats
 content.js         All the text on the site
 public/            Resume PDF and other files
 .github/workflows/deploy.yml   Publishes to GitHub Pages on every push
