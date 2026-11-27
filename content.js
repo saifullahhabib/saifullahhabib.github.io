@@ -34,11 +34,11 @@ export const profile = {
 export const career = {
   heading: "A career built on search growth",
   intro:
-    "Seven years, seven roles, one direction: from SEO intern to senior strategist, with a real result at every step.",
+    "Seven years, seven roles, one direction: from SEO intern to senior strategist, growing traffic, rankings and revenue along the way.",
   stats: [
     { value: 7, suffix: "+", label: "years in SEO and digital marketing" },
     { value: 7, suffix: "", label: "roles, each a step up in scope" },
-    { value: 15, suffix: "+", label: "e-commerce products led as team lead" },
+    { value: 6, suffix: "", label: "AI search engines tracked for brand visibility" },
     { value: 8, suffix: "", label: "industries across B2B, B2C and D2C" },
   ],
   industries: [
@@ -47,7 +47,8 @@ export const career = {
   ],
   surfaces: [
     "Google organic", "Local & Maps", "Merchant Center", "Google Ads",
-    "App stores", "ChatGPT", "Gemini", "Perplexity", "AI Overviews",
+    "App stores", "ChatGPT", "Gemini", "Perplexity", "Copilot",
+    "AI Overviews", "AI Mode",
   ],
 };
 
