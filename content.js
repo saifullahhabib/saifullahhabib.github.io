@@ -162,7 +162,7 @@ export const experience = [
   {
     role: "Digital Marketing Executive",
     short: "Digital Marketing Exec.",
-    highlight: { figure: "#1", text: "for “applicant tracking system”" },
+    highlight: { figure: "#1", text: "rankings for multiple high-intent B2B SaaS keywords" },
     company: "RecruitBPM",
     dates: "Feb 2021 – Sep 2022",
     note: "Full-funnel B2B SaaS SEO, landing page CRO, digital PR and analytics setup.",
