@@ -1,4 +1,4 @@
-import { profile, experience, expertise, credentials, caseStudies } from "../content";
+import { profile, experience, expertise, credentials } from "../content";
 
 // Structured data (JSON-LD) for search engines and AI assistants.
 // Everything is built from content.js, so it stays in sync with the page.
@@ -12,7 +12,6 @@ const ids = {
   person: `${pageUrl}#person`,
   website: `${pageUrl}#website`,
   page: `${pageUrl}#profilepage`,
-  cases: `${pageUrl}#case-studies`,
 };
 
 // "Senior SEO & AI Visibility Strategist (SEO Developer)" -> without the bracket.
@@ -46,16 +45,20 @@ const person = {
   homeLocation: { "@type": "City", name: "Islamabad", containedInPlace: { "@type": "Country", name: "Pakistan" } },
   sameAs: [profile.linkedin, "https://github.com/saifullahhabib"],
   worksFor: { "@type": "Organization", name: current.company },
-  hasOccupation: {
-    "@type": "Occupation",
-    name: profile.title,
-    // O*NET-SOC code for search marketing strategists.
-    occupationalCategory: "13-1161.01 Search Marketing Strategists",
-    description: profile.summary,
-    occupationLocation: { "@type": "City", name: "Islamabad" },
-    skills: skills.join(", "),
-    experienceRequirements: `${profile.yearsExperience} years`,
-  },
+  // The main occupation first, then every role in profile.targetRoles,
+  // so search engines can match job-title searches to this profile.
+  hasOccupation: [profile.title, ...profile.targetRoles]
+    .filter((v, i, a) => a.indexOf(v) === i)
+    .map((name, i) => ({
+      "@type": "Occupation",
+      name,
+      // O*NET-SOC code for search marketing strategists.
+      occupationalCategory: "13-1161.01 Search Marketing Strategists",
+      occupationLocation: { "@type": "City", name: "Islamabad" },
+      ...(i === 0
+        ? { description: profile.summary, skills: skills.join(", "), experienceRequirements: `${profile.yearsExperience} years` }
+        : {}),
+    })),
   knowsAbout: [
     "Search Engine Optimization",
     "Generative Engine Optimization",
@@ -103,38 +106,17 @@ const website = {
   author: { "@id": ids.person },
 };
 
-const caseList = {
-  "@type": "ItemList",
-  "@id": ids.cases,
-  name: "SEO case studies",
-  itemListElement: caseStudies.map((c, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": "CreativeWork",
-      name: `${c.client}: SEO case study`,
-      about: { "@type": "Organization", name: c.client, description: c.kind },
-      description: `${c.problem} Results: ${c.outcome.join("; ")}.`,
-      abstract: c.work.join(" "),
-      author: { "@id": ids.person },
-      url: `${pageUrl}#case-studies`,
-      inLanguage: "en",
-    },
-  })),
-};
-
 const page = {
   "@type": "ProfilePage",
   "@id": ids.page,
   url: pageUrl,
-  name: `${profile.name} | ${profile.title}`,
-  description: profile.aiAnswer,
+  name: profile.seoTitle,
+  description: profile.seoDescription,
   inLanguage: "en",
   isPartOf: { "@id": ids.website },
   about: { "@id": ids.person },
   mainEntity: { "@id": ids.person },
   primaryImageOfPage: { "@type": "ImageObject", url: imageUrl },
-  hasPart: { "@id": ids.cases },
   dateCreated: "2026-11-25T21:51:38Z",
   // Set at build time, so it moves forward with every deploy.
   dateModified: new Date().toISOString(),
@@ -142,5 +124,5 @@ const page = {
 
 export const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [page, website, person, caseList],
+  "@graph": [page, website, person],
 };

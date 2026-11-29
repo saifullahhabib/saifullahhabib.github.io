@@ -9,14 +9,14 @@ import { structuredData } from "./schema";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const pageUrl = `${profile.siteUrl}${base}/`;
-const title = `${profile.name} | ${profile.title}`;
+const title = profile.seoTitle;
 const ogImage = `${pageUrl}og-image.png`;
 const [firstName, ...rest] = profile.name.split(" ");
 
 export const metadata = {
   metadataBase: new URL(pageUrl),
   title,
-  description: profile.aiAnswer,
+  description: profile.seoDescription,
   applicationName: profile.name,
   authors: [{ name: profile.name, url: profile.linkedin }],
   creator: profile.name,
@@ -27,7 +27,7 @@ export const metadata = {
     url: pageUrl,
     siteName: profile.name,
     title,
-    description: profile.aiAnswer,
+    description: profile.seoDescription,
     locale: "en_US",
     firstName,
     lastName: rest.join(" "),
@@ -37,7 +37,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title,
-    description: profile.aiAnswer,
+    description: profile.seoDescription,
     images: [ogImage],
   },
 };

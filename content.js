@@ -8,6 +8,24 @@ export const profile = {
   siteUrl: "https://saifullahhabib.github.io",
   title: "Senior SEO & GEO Specialist",
   subtitle: "Organic Growth & CRO Strategist",
+  // Job titles recruiters search for. Shown on the page ("Roles I'm open
+  // to" in the contact section) and used in the schema. Edit freely.
+  targetRoles: [
+    "Senior SEO Specialist",
+    "SEO Lead",
+    "SEO Manager",
+    "Technical SEO Specialist",
+    "E-commerce SEO Specialist",
+    "Shopify SEO Specialist",
+    "GEO Specialist",
+    "AI Search (AEO) Specialist",
+    "SEO Strategist",
+    "SEO Consultant",
+  ],
+  // The page title and description shown in Google results.
+  seoTitle: "Senior SEO Specialist & GEO Specialist | Saif Ullah Habib Awan",
+  seoDescription:
+    "Senior SEO Specialist and SEO Lead with 7+ years in technical, e-commerce and AI search (GEO) SEO. Open to SEO Manager and SEO Consultant roles, remote or Islamabad.",
   location: "Islamabad, Pakistan",
   email: "saifullahawantech@gmail.com",
   linkedin: "https://www.linkedin.com/in/saifullahhabib/",

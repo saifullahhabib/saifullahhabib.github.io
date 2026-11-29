@@ -230,6 +230,14 @@ export default function Home() {
           <div className="contact">
             <h2>Let&rsquo;s grow your search traffic and AI visibility</h2>
             <p>I&rsquo;m open to senior SEO, GEO and organic growth roles, remote or in Islamabad.</p>
+            <div className="contact-roles">
+              <h3>Roles I&rsquo;m open to</h3>
+              <ul className="tags">
+                {profile.targetRoles.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            </div>
             <div className="hero-actions">
               <a className="button" href={`mailto:${profile.email}`}>
                 Email me
