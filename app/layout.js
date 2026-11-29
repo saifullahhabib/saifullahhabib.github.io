@@ -5,6 +5,7 @@ import "@fontsource/bricolage-grotesque/600.css";
 import "@fontsource/bricolage-grotesque/800.css";
 import "./globals.css";
 import { profile } from "../content";
+import { structuredData } from "./schema";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const pageUrl = `${profile.siteUrl}${base}/`;
@@ -45,27 +46,6 @@ export const viewport = {
   themeColor: "#f7f5f1",
 };
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: pageUrl,
-  image: ogImage,
-  description: profile.aiAnswer,
-  jobTitle: profile.title,
-  email: `mailto:${profile.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
-  sameAs: [profile.linkedin],
-  knowsAbout: [
-    "Search Engine Optimization",
-    "Generative Engine Optimization",
-    "Answer Engine Optimization",
-    "Conversion Rate Optimization",
-    "Technical SEO",
-    "Google Analytics 4",
-    "Google Merchant Center",
-  ],
-};
 
 
 export default function RootLayout({ children }) {
@@ -74,7 +54,7 @@ export default function RootLayout({ children }) {
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
       </body>
