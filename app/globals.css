@@ -842,7 +842,7 @@ img {
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
-  background: #111;
+  background: var(--tile-2);
 }
 
 .proof-image img {
@@ -892,7 +892,7 @@ img {
   max-height: 72vh;
   object-fit: contain;
   border-radius: 10px;
-  background: #111;
+  background: var(--tile-2);
 }
 
 .lightbox figcaption {
