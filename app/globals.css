@@ -1196,20 +1196,6 @@ img {
   font-size: 19px;
 }
 
-.contact-roles {
-  margin-top: 28px;
-}
-
-.contact-roles h3 {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.contact-roles .tags {
-  margin-top: 10px;
-}
-
 .contact-line {
   margin-top: 24px;
   color: var(--muted);

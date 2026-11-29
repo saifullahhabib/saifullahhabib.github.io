@@ -8,8 +8,8 @@ export const profile = {
   siteUrl: "https://saifullahhabib.github.io",
   title: "Senior SEO & GEO Specialist",
   subtitle: "Organic Growth & CRO Strategist",
-  // Job titles recruiters search for. Shown on the page ("Roles I'm open
-  // to" in the contact section) and used in the schema. Edit freely.
+  // Job titles recruiters search for. Used in the schema (one Occupation
+  // per role). Not shown on the page. Edit freely.
   targetRoles: [
     "Senior SEO Specialist",
     "SEO Lead",
