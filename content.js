@@ -158,6 +158,24 @@ export const caseStudies = [
       "#1 for routes such as “breckenridge to vail” and “shuttle from denver airport to keystone”",
     ],
   },
+  {
+    client: "Tripvantura",
+    kind: "Tours and activities store on Shopify (Dubai and Turkey), remote",
+    problem:
+      "A brand-new Shopify travel store that needed a search-friendly structure for trips and tours across Dubai and Turkey, in more than one language, before it could compete for tour searches.",
+    work: [
+      "Planned the semantic site structure: collections by destination, city and tour type.",
+      "Researched keywords for collection and tour pages, and mapped them to the structure.",
+      "Listed trips and tours across Dubai and Turkey with search-friendly titles, descriptions and URLs.",
+      "Set up multilingual tour listings so each language version could rank on its own.",
+      "Fixed technical SEO issues on the Shopify store before and during launch.",
+      "Built a guest post outreach list for link building.",
+    ],
+    outcome: [
+      "19.7K ranking keywords by December 2024, 1,040 of them on page one",
+      "142 keywords in the top 3 positions",
+    ],
+  },
 ];
 
 export const experience = [
@@ -327,6 +345,24 @@ export const proof = [
     title: "#1 for city-to-city routes",
     caption: "Organic rankings for route keywords. Page URLs blurred.",
     project: "Fresh Tracks",
+  },
+  {
+    file: "tripvantura-semrush-sep-2024.webp",
+    title: "19.9K monthly organic visits",
+    caption: "Semrush Domain Overview for Tripvantura, September 2024.",
+    project: "Tripvantura",
+  },
+  {
+    file: "tripvantura-serp-dec-2024.webp",
+    title: "19.7K ranking keywords, 1,040 on page one",
+    caption: "Semrush SERP positions for Tripvantura on December 10, 2024.",
+    project: "Tripvantura",
+  },
+  {
+    file: "tripvantura-drive-files.webp",
+    title: "My working files for the project",
+    caption: "SEO strategy, collections keyword research, keyword list and guest post outreach, Oct to Nov 2024.",
+    project: "Tripvantura",
   },
 ];
 
