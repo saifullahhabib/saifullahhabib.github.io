@@ -28,7 +28,7 @@ export const profile = {
   // The page title and description shown in Google results.
   seoTitle: "Senior SEO Specialist & GEO Specialist | Saif Ullah Habib Awan",
   seoDescription:
-    "Senior SEO Specialist and SEO Lead with 7+ years in technical, e-commerce and AI search (GEO) SEO. Open to SEO Manager and SEO Consultant roles, remote or Islamabad.",
+    "Senior SEO Specialist and SEO Lead with 7+ years in technical, e-commerce and AI search (GEO) SEO. Open to remote SEO roles and projects worldwide.",
   location: "Islamabad, Pakistan",
   email: "saifullahawantech@gmail.com",
   linkedin: "https://www.linkedin.com/in/saifullahhabib/",

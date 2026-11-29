@@ -42,6 +42,9 @@ const person = {
   jobTitle: [profile.title, profile.subtitle],
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+  // Available to work remotely for clients in any country.
+  workLocation: { "@type": "Place", name: "Remote, worldwide" },
+  knowsLanguage: [{ "@type": "Language", name: "English", alternateName: "en" }],
   homeLocation: { "@type": "City", name: "Islamabad", containedInPlace: { "@type": "Country", name: "Pakistan" } },
   sameAs: [profile.linkedin, "https://github.com/saifullahhabib"],
   worksFor: { "@type": "Organization", name: current.company },
@@ -54,7 +57,11 @@ const person = {
       name,
       // O*NET-SOC code for search marketing strategists.
       occupationalCategory: "13-1161.01 Search Marketing Strategists",
-      occupationLocation: { "@type": "City", name: "Islamabad" },
+      // Remote work for clients in any country, from a home base in Islamabad.
+      occupationLocation: [
+        { "@type": "AdministrativeArea", name: "Worldwide (remote)" },
+        { "@type": "City", name: "Islamabad" },
+      ],
       ...(i === 0
         ? { description: profile.summary, skills: skills.join(", "), experienceRequirements: `${profile.yearsExperience} years` }
         : {}),

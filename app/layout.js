@@ -28,7 +28,6 @@ export const metadata = {
     siteName: profile.name,
     title,
     description: profile.seoDescription,
-    locale: "en_US",
     firstName,
     lastName: rest.join(" "),
     // Built by app/og-image.png/route.js.
