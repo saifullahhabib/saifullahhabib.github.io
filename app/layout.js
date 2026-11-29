@@ -22,6 +22,8 @@ export const metadata = {
   creator: profile.name,
   alternates: { canonical: pageUrl },
   robots: { index: true, follow: true },
+  // Google Search Console ownership verification.
+  verification: { google: "mY8guqED11BHaWhsXcplsE6VQl_R0VPFuplLQAKdmA4" },
   openGraph: {
     type: "profile",
     url: pageUrl,
