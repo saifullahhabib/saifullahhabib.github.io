@@ -229,7 +229,7 @@ export default function Home() {
         <section id="contact" className="section">
           <div className="contact">
             <h2>Let&rsquo;s grow your search traffic and AI visibility</h2>
-            <p>I&rsquo;m open to senior SEO, GEO and organic growth roles, remote worldwide or in Islamabad. I&rsquo;ve grown search traffic for brands targeting the US, UK, Canada, UAE and Turkey.</p>
+            <p>I&rsquo;m open to senior SEO, GEO and organic growth roles, remote worldwide or in Islamabad.</p>
             <div className="hero-actions">
               <a className="button" href={`mailto:${profile.email}`}>
                 Email me
