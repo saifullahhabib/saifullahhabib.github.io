@@ -214,15 +214,48 @@ export default function Home() {
             <h2>Certifications and education</h2>
           </div>
           <ul className="credentials">
-            {credentials.map((c) => (
-              <li key={c.name}>
-                <span>
-                  <strong>{c.name}</strong>
-                  <span className="muted">{c.issuer}</span>
-                </span>
-                <span className="credential-year">{c.year}</span>
-              </li>
-            ))}
+            {credentials.map((c) =>
+              c.url ? (
+                <li key={c.name} className="credential-linked">
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${c.name}, ${c.issuer}, ${c.year}${c.score ? `, ${c.score} score` : ""}. Verify credential (opens in a new tab)`}
+                  >
+                    <span>
+                      <strong>{c.name}</strong>
+                      <span className="muted">
+                        {c.issuer}
+                        <span className="credential-verify">
+                          Verify
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                              d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                      {c.score && <span className="credential-score">{c.score} score</span>}
+                    </span>
+                    <span className="credential-year">{c.year}</span>
+                  </a>
+                </li>
+              ) : (
+                <li key={c.name}>
+                  <span>
+                    <strong>{c.name}</strong>
+                    <span className="muted">{c.issuer}</span>
+                  </span>
+                  <span className="credential-year">{c.year}</span>
+                </li>
+              )
+            )}
           </ul>
         </section>
 

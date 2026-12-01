@@ -306,7 +306,14 @@ export const credentials = [
   { name: "Google Analytics Certification", issuer: "Google", year: "2022" },
   { name: "SEO Fundamentals Certification", issuer: "Semrush Academy", year: "2022" },
   { name: "Google Tag Manager Certification", issuer: "Google", year: "2023" },
-  { name: "Google Ads Diploma", issuer: "Alison", year: "2026" },
+  {
+    name: "Google Ads Diploma",
+    issuer: "Alison",
+    year: "2026",
+    // Optional: a verification link makes the card clickable; score is shown under it.
+    url: "https://alison.com/verify/d20a1fce92",
+    score: "88%",
+  },
   { name: "BS in Software Engineering", issuer: "COMSATS University", year: "2015–2019" },
 ];
 
