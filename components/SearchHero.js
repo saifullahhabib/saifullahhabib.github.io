@@ -1,51 +1,14 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { profile } from "../content";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// The opening moment: a search for the role is typed once, then the
-// "AI answer" and Saif's profile appear as the top result.
+// The hero: name, role, summary and actions, with the portrait and the
+// "AI answer" card beside them.
 export default function SearchHero() {
-  const full = profile.searchQuery;
-  const [typed, setTyped] = useState(full);
-  const [revealed, setRevealed] = useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setTyped("");
-    setRevealed(false);
-    let i = 0;
-    const id = setInterval(() => {
-      i += 1;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) {
-        clearInterval(id);
-        setTimeout(() => setRevealed(true), 200);
-      }
-    }, 42);
-    return () => clearInterval(id);
-  }, [full]);
-
   return (
     <section className="hero" aria-labelledby="hero-name">
       <div className="hero-main">
-        <div className="searchbar" role="img" aria-label={`Search: ${full}`}>
-          <svg className="searchbar-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <span className="searchbar-text">
-            {typed}
-            <span className={`caret ${revealed ? "caret-done" : ""}`} aria-hidden="true" />
-          </span>
-          <span className="searchbar-hint" aria-hidden="true">
-            Result 1
-          </span>
-        </div>
-
-        <div className={`reveal ${revealed ? "is-revealed" : ""}`}>
+        <div>
           <h1 id="hero-name" className="hero-name">
             {profile.name}
           </h1>
@@ -65,7 +28,7 @@ export default function SearchHero() {
         </div>
       </div>
 
-      <aside className={`hero-side reveal ${revealed ? "is-revealed" : ""}`} aria-label="AI search summary">
+      <aside className="hero-side" aria-label="AI search summary">
         <div className="portrait">
           {profile.photo ? (
             <img src={`${base}/${profile.photo}`} alt={`Portrait of ${profile.name}`} />

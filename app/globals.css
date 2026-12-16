@@ -215,81 +215,8 @@ img {
   padding: 72px 0 56px;
 }
 
-.searchbar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 560px;
-  padding: 14px 18px 14px 22px;
-  background: var(--tile);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  box-shadow: var(--shadow), 0 0 0 6px color-mix(in srgb, var(--c1) 8%, transparent);
-  font-size: 18px;
-}
-
-.searchbar-icon {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  color: var(--muted);
-}
-
-.searchbar-text {
-  flex: 1;
-  min-height: 1.6em;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.searchbar-hint {
-  flex: none;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--c3) 16%, transparent);
-  color: var(--c3);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.caret {
-  display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  margin-left: 2px;
-  vertical-align: -0.15em;
-  background: var(--c1);
-  animation: blink 1s steps(1) infinite;
-}
-
-.caret-done {
-  animation-iteration-count: 3;
-  animation-fill-mode: forwards;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.is-revealed {
-  opacity: 1;
-  transform: none;
-}
-
-.hero-side.reveal {
-  transition-delay: 0.15s;
-}
-
 .hero-name {
-  margin-top: 34px;
+  margin-top: 0;
   font-size: clamp(44px, 6.6vw, 84px);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -1380,14 +1307,6 @@ img {
     padding: 36px 0 32px;
   }
 
-  .searchbar {
-    font-size: 16px;
-  }
-
-  .searchbar-hint {
-    display: none;
-  }
-
   .hero-side {
     grid-template-columns: 1fr;
   }
@@ -1478,7 +1397,6 @@ img {
     scroll-behavior: auto;
   }
 
-  .reveal,
   .trajectory-line,
   .trajectory-area,
   .trajectory-point,
@@ -1487,7 +1405,6 @@ img {
     transition: none;
   }
 
-  .caret,
   .marquee-track,
   .trajectory-pulse,
   .tools-pop-panel {
