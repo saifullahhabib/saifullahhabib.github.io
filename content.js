@@ -40,7 +40,6 @@ export const profile = {
   photo: "",
   initials: "SA",
   yearsExperience: "7+",
-  searchQuery: "senior seo and geo specialist",
   aiAnswer:
     "Saif Ullah Habib Awan is an SEO and performance marketer with 7+ years across B2B, B2C and D2C brands. He grows revenue through technical SEO, CRO and CTR work, and helps brands get cited by AI search through GEO, AEO and LLM visibility.",
   summary:

@@ -37,27 +37,6 @@ export async function GET() {
           fontFamily: "Geist",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            alignSelf: "flex-start",
-            padding: "14px 26px",
-            borderRadius: 999,
-            border: "1px solid #e6e0d6",
-            background: "#ffffff",
-            fontSize: 26,
-            color: "#6b6257",
-          }}
-        >
-          <svg width="28" height="28" viewBox="0 0 24 24">
-            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#c27a08" strokeWidth="2.4" />
-            <path d="M15.5 15.5 21 21" stroke="#c27a08" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
-          {profile.searchQuery}
-        </div>
-
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontFamily: "Bricolage", fontSize: 84, letterSpacing: "-0.03em", lineHeight: 1 }}>
             {profile.name}
