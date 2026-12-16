@@ -356,6 +356,18 @@ export const proof = [
     project: "Illumeo",
   },
   {
+    file: "illumeo-ga4-channels.webp",
+    title: "300K+ sessions, 80.6K from organic search",
+    caption: "GA4 traffic acquisition for Illumeo over 12 months (June to May): organic search drove 26.8% of sessions.",
+    project: "Illumeo",
+  },
+  {
+    file: "illumeo-organic-impressions.webp",
+    title: "100K+ Google impressions per top page",
+    caption: "Organic Google Search impressions by landing page for Illumeo, from GA4 with Search Console.",
+    project: "Illumeo",
+  },
+  {
     file: "recruitbpm-keywords.webp",
     title: "#1 for ATS keywords",
     caption: "Top organic keywords for RecruitBPM. Brand term blurred.",
