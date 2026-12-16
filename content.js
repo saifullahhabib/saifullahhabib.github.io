@@ -358,7 +358,7 @@ export const proof = [
   {
     file: "illumeo-ga4-channels.webp",
     title: "300K+ sessions, 80.6K from organic search",
-    caption: "GA4 traffic acquisition for Illumeo over 12 months (June to May): organic search drove 26.8% of sessions.",
+    caption: "GA4 traffic acquisition for Illumeo, June 2023 to May 2024: organic search drove 26.8% of sessions. My SEO work there ran April to September 2023.",
     project: "Illumeo",
   },
   {
