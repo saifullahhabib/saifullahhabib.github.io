@@ -6,8 +6,8 @@ export const profile = {
   // The live address of the site, used for SEO (canonical URL, sitemap,
   // social previews). Change it if you move to a custom domain.
   siteUrl: "https://saifullahhabib.github.io",
-  title: "Senior SEO & GEO Specialist",
-  subtitle: "Organic Growth & CRO Strategist",
+  title: "Organic Growth Lead & CRO Strategist",
+  subtitle: "Technical SEO, GEO & AEO Expert",
   // Job titles recruiters search for. Used in the schema (one Occupation
   // per role). Not shown on the page. Edit freely.
   targetRoles: [
